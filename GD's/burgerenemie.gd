@@ -25,8 +25,9 @@ var flash_color       = Color(1, 1, 1, 1)
 var is_flashing       = false
 var slide_velocity    = 0.0
 
-@onready var sprite   = $AnimatedSprite2D
-@onready var notifier = $VisibleOnScreenNotifier2D
+@onready var sprite    = $AnimatedSprite2D
+@onready var notifier  = $VisibleOnScreenNotifier2D
+@onready var snd_stomp = $SndStomp
 
 const FLASH_SHADER = """
 shader_type canvas_item;
@@ -48,6 +49,8 @@ func _ready():
 	sprite.animation_finished.connect(_on_animation_finished)
 	sprite.play("idle")
 	notifier.screen_entered.connect(_on_screen_entered)
+
+	snd_stomp.stream = preload("res://Sounds/Largestomp.wav")
 
 	var shader      = Shader.new()
 	shader.code     = FLASH_SHADER
@@ -107,7 +110,7 @@ func _physics_process(delta):
 
 	attack_timer -= delta
 
-	var hdist = abs(global_position.x - player.global_position.x)
+	var hdist                = abs(global_position.x - player.global_position.x)
 	var depth_dist           = abs(position.y - player.position.y)
 	var player_visual_offset = player.visual_offset
 	var on_same_plane        = depth_dist < 30.0 and player_visual_offset > -20.0
@@ -142,6 +145,7 @@ func _execute_attack():
 	is_attacking             = true
 	attack_anim_timer        = 0.0
 	sprite.play("attack")
+	snd_stomp.play()
 	if player and player.has_method("take_damage") and on_same_plane:
 		var dir = sign(player.global_position.x - global_position.x)
 		player.take_damage(dir)
@@ -175,7 +179,7 @@ func take_damage(amount: int, from_pos: Vector2, attack_type: String = "jab"):
 
 	var knockback_strength = 4.0 if amount <= 2 else 12.0
 	var dir_x              = sign(global_position.x - from_pos.x)
-	slide_velocity         += dir_x * knockback_strength * 10.0
+	slide_velocity        += dir_x * knockback_strength * 10.0
 
 	if health <= 0:
 		_die()

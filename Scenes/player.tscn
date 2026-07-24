@@ -587,3 +587,11 @@ sprite_frames = SubResource("SpriteFrames_pbfsw")
 animation = &"RightHook"
 frame = 4
 frame_progress = 0.403749
+
+[node name="SndHurt" type="AudioStreamPlayer2D" parent="."]
+
+[node name="SndDie" type="AudioStreamPlayer2D" parent="."]
+
+[node name="SndParry" type="AudioStreamPlayer2D" parent="."]
+
+[node name="SndRoll" type="AudioStreamPlayer2D" parent="."]

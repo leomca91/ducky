@@ -27,8 +27,10 @@ var flash_color       = Color(1, 1, 1, 1)
 var is_flashing       = false
 var slide_velocity    = 0.0
 
-@onready var sprite   = $AnimatedSprite2D
-@onready var notifier = $VisibleOnScreenNotifier2D
+@onready var sprite     = $AnimatedSprite2D
+@onready var notifier   = $VisibleOnScreenNotifier2D
+@onready var snd_lazer  = $SndLazer
+@onready var snd_die    = $SndDie
 
 const FLASH_SHADER = """
 shader_type canvas_item;
@@ -51,6 +53,9 @@ func _ready():
 	sprite.animation_finished.connect(_on_animation_finished)
 	sprite.play("Idle")
 	notifier.screen_entered.connect(_on_screen_entered)
+
+	snd_lazer.stream = preload("res://Sounds/Lazer.wav")
+	snd_die.stream   = preload("res://Sounds/CrabDie.wav")
 
 	var shader      = Shader.new()
 	shader.code     = FLASH_SHADER
@@ -148,6 +153,7 @@ func _execute_attack():
 	is_attacking      = true
 	attack_anim_timer = 0.0
 	sprite.play("Attack")
+	snd_lazer.play()
 	await get_tree().create_timer(0.2).timeout
 	if is_dead:
 		return
@@ -180,13 +186,14 @@ func take_damage(amount: int, from_pos: Vector2, attack_type: String = "jab"):
 
 	var knockback_strength = 4.0 if amount <= 2 else 12.0
 	var dir_x              = sign(global_position.x - from_pos.x)
-	slide_velocity         += dir_x * knockback_strength * 10.0
+	slide_velocity        += dir_x * knockback_strength * 10.0
 
 	if health <= 0:
 		_die()
 
 func _die():
 	is_dead = true
+	snd_die.play()
 	_death_sequence()
 
 func _death_sequence():

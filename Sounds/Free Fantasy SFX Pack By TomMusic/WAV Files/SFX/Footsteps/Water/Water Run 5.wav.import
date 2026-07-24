@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cal5it427juap"
+path="res://.godot/imported/Water Run 5.wav-29f7654282a51ac7125ab7429980d81e.sample"
+
+[deps]
+
+source_file="res://Sounds/Free Fantasy SFX Pack By TomMusic/WAV Files/SFX/Footsteps/Water/Water Run 5.wav"
+dest_files=["res://.godot/imported/Water Run 5.wav-29f7654282a51ac7125ab7429980d81e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

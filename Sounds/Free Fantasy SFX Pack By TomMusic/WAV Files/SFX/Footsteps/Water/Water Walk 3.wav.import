@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://3gjup8rewek1"
+path="res://.godot/imported/Water Walk 3.wav-bb45dae9b30861966e4b03bae9cb1eeb.sample"
+
+[deps]
+
+source_file="res://Sounds/Free Fantasy SFX Pack By TomMusic/WAV Files/SFX/Footsteps/Water/Water Walk 3.wav"
+dest_files=["res://.godot/imported/Water Walk 3.wav-bb45dae9b30861966e4b03bae9cb1eeb.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

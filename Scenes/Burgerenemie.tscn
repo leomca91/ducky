@@ -141,3 +141,5 @@ script = ExtResource("1_4f4ok")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_6bd67")
 animation = &"idle"
+
+[node name="SndStomp" type="AudioStreamPlayer2D" parent="."]

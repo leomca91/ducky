@@ -92,3 +92,7 @@ frame_progress = 0.974427
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
 
 [node name="ProjectileSpawner" type="Node2D" parent="."]
+
+[node name="SndLazer" type="AudioStreamPlayer2D" parent="."]
+
+[node name="SndDie" type="AudioStreamPlayer2D" parent="."]

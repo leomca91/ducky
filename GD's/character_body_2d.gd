@@ -27,7 +27,7 @@ const HIT_REACTION_DELAY = 0.2
 const BASE_DAMAGE_TAKEN  = 11
 const HEAVY_COOLDOWN     = 1.5
 const COOLDOWN_FRAMES    = 7
-const JAB_COOLDOWN       = 0.1    # cooldown between single-click jabs
+const JAB_COOLDOWN       = 0.1
 
 const DMG_RIGHT_HOOK     = 5
 const DMG_SPAM_ATTACK    = 2
@@ -74,12 +74,22 @@ var q_used               = false
 var e_used               = false
 var r_used               = false
 
-@onready var sprite      = $AnimatedSprite2D
+@onready var sprite       = $AnimatedSprite2D
+@onready var snd_hurt     = $SndHurt
+@onready var snd_die      = $SndDie
+@onready var snd_parry    = $SndParry
+@onready var snd_roll     = $SndRoll
 
 func _ready():
 	sprite.animation_finished.connect(_on_animation_finished)
 	position.y = FLOOR_BOTTOM
 	add_to_group("player")
+
+	snd_hurt.stream  = preload("res://Sounds/Hurt.wav")
+	snd_die.stream   = preload("res://Sounds/Die.wav")
+	snd_parry.stream = preload("res://Sounds/CoolRicochete.wav")
+	snd_roll.stream  = preload("res://Sounds/Woosh.wav")
+
 	await get_tree().process_frame
 	hud = get_tree().get_first_node_in_group("hud")
 	if hud:
@@ -115,8 +125,6 @@ func _input(event):
 
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
-			# jab only fires if its own short cooldown has expired —
-			# this stops auto-clickers/rapid clicks from spamming infinite jabs
 			if jab_cooldown_timer <= 0.0:
 				hold_timer         = 0.0
 				spam_hit_timer     = 0.0
@@ -146,11 +154,11 @@ func _input(event):
 					heavy_cooldown_timer = HEAVY_COOLDOWN
 			KEY_F:
 				if not parry_used and not is_parrying and not is_jumping and heavy_cooldown_timer <= 0.0:
-					is_parrying = true
-					parry_timer = PARRY_WINDOW
-					parry_used  = true
-					sprite.play("Parry")
+					is_parrying          = true
+					parry_timer          = PARRY_WINDOW
+					parry_used           = true
 					heavy_cooldown_timer = HEAVY_COOLDOWN
+					sprite.play("Parry")
 			KEY_SHIFT:
 				_do_roll()
 
@@ -170,14 +178,14 @@ func _do_roll():
 	roll_timer          = ROLL_DURATION
 	current_attack      = "Roll1"
 	roll_cooldown_timer = ROLL_COOLDOWN
+	is_parrying         = true
+	parry_timer         = ROLL_DURATION
+	snd_roll.play()
 
-	is_parrying = true
-	parry_timer = ROLL_DURATION
-
-	var dir_x      = Input.get_axis("move_left", "move_right")
-	var dir_y      = Input.get_axis("move_up", "move_down")
-	roll_dir_x     = dir_x if dir_x != 0 else (1.0 if not sprite.flip_h else -1.0)
-	roll_dir_y     = dir_y
+	var dir_x  = Input.get_axis("move_left", "move_right")
+	var dir_y  = Input.get_axis("move_up", "move_down")
+	roll_dir_x = dir_x if dir_x != 0 else (1.0 if not sprite.flip_h else -1.0)
+	roll_dir_y = dir_y
 	if roll_dir_x != 0:
 		sprite.flip_h = roll_dir_x < 0
 	sprite.play("Roll1")
@@ -230,8 +238,6 @@ func _physics_process(delta):
 	else:
 		sprite.modulate.a = 1.0
 
-	# jab cooldown only ticks down when NOT holding LMB —
-	# holding LMB transitions into SpamAttack which has its own rate limiting
 	if jab_cooldown_timer > 0.0 and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		jab_cooldown_timer -= delta
 		if jab_cooldown_timer < 0.0:
@@ -414,6 +420,7 @@ func _resolve_hit_with_grace(knockback_dir: float):
 	invincible_timer = INVINCIBLE_TIME
 	health          -= BASE_DAMAGE_TAKEN
 	sprite.play("Hurt")
+	snd_hurt.play()
 
 	if hud:
 		hud.take_damage(BASE_DAMAGE_TAKEN)
@@ -423,6 +430,7 @@ func _resolve_hit_with_grace(knockback_dir: float):
 
 func _successful_parry():
 	health = min(MAX_HEALTH, health + PARRY_HEAL)
+	snd_parry.play()
 	if hud:
 		hud.heal(PARRY_HEAL)
 	sprite.modulate = Color(0.2, 1.0, 0.2, 1.0)
@@ -434,6 +442,7 @@ func die():
 		return
 	is_dead = true
 	sprite.play("Death")
+	snd_die.play()
 	set_physics_process(false)
 	set_process_input(false)
 

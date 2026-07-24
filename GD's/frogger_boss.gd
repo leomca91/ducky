@@ -38,7 +38,13 @@ var boss_hud             = null
 var invincible_timer     = 0.0
 var slide_velocity       = 0.0
 
-@onready var sprite      = $AnimatedSprite2D
+@onready var sprite        = $AnimatedSprite2D
+@onready var snd_ribbet    = $SndRibbet
+@onready var snd_hurt      = $SndHurt
+@onready var snd_heal      = $SndHeal
+@onready var snd_levelup   = $SndLevelUp
+@onready var snd_fireball  = $SndFireball
+@onready var snd_rumble    = $SndRumble
 
 const FLASH_SHADER = """
 shader_type canvas_item;
@@ -59,6 +65,13 @@ func _ready():
 	sprite.animation_finished.connect(_on_animation_finished)
 	sprite.play("Idle")
 	position.y = FLOOR_BOTTOM
+
+	snd_ribbet.stream   = preload("res://Sounds/Ribbet.mp3")
+	snd_hurt.stream     = preload("res://Sounds/Hurt.wav")
+	snd_heal.stream     = preload("res://Sounds/FrogInvis.wav")
+	snd_levelup.stream  = preload("res://Sounds/FrogLevelUp.wav")
+	snd_fireball.stream = preload("res://Sounds/FireBall.wav")
+	snd_rumble.stream   = preload("res://Sounds/Rummble.wav")
 
 	var shader      = Shader.new()
 	shader.code     = FLASH_SHADER
@@ -85,6 +98,7 @@ func _on_animation_finished():
 			is_healing      = false
 			heal_anim_timer = 0.0
 			sprite.play("Idle")
+			snd_levelup.play()    # plays after heal finishes — level up sound
 
 func _physics_process(delta):
 	if is_dead or player == null:
@@ -96,6 +110,7 @@ func _physics_process(delta):
 			is_healing      = false
 			heal_anim_timer = 0.0
 			sprite.play("Idle")
+			snd_levelup.play()
 		velocity.x = 0
 		move_and_slide()
 		return
@@ -190,6 +205,8 @@ func _do_heal():
 	speed            = BASE_SPEED * pow(SPEED_BOOST, heal_count)
 	health           = MAX_HEALTH
 	sprite.play("Heal")
+	snd_heal.play()
+	snd_rumble.play()
 	if boss_hud:
 		boss_hud.heal_to_full()
 
@@ -199,6 +216,7 @@ func _do_tongue():
 	attack_timer      = ATTACK_RATE
 	velocity.x        = 0
 	sprite.play("Tongue")
+	snd_ribbet.play()
 	_tongue_damage()
 
 func _tongue_damage():
@@ -217,6 +235,7 @@ func _do_spit():
 	attack_timer      = ATTACK_RATE
 	velocity.x        = 0
 	sprite.play("Spit")
+	snd_fireball.play()
 	_spit_projectile()
 
 func _spit_projectile():
@@ -249,6 +268,7 @@ func take_damage(amount: int, from_pos: Vector2, attack_type: String = "jab"):
 
 	health -= amount
 	_flash(Color(1, 1, 1))
+	snd_hurt.play()
 
 	var knockback = _calculate_knockback(amount, attack_type)
 	var dir_x     = sign(global_position.x - from_pos.x)

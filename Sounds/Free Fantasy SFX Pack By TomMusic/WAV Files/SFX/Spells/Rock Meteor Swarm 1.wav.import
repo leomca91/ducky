@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://plvxn7p3vy3i"
+path="res://.godot/imported/Rock Meteor Swarm 1.wav-29a5c93553fa72b7731777b8eb64c96a.sample"
+
+[deps]
+
+source_file="res://Sounds/Free Fantasy SFX Pack By TomMusic/WAV Files/SFX/Spells/Rock Meteor Swarm 1.wav"
+dest_files=["res://.godot/imported/Rock Meteor Swarm 1.wav-29a5c93553fa72b7731777b8eb64c96a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

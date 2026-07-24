@@ -423,3 +423,15 @@ animation = &"Hurt"
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
 position = Vector2(1, 1)
+
+[node name="SndRibbet" type="AudioStreamPlayer2D" parent="."]
+
+[node name="SndHurt" type="AudioStreamPlayer2D" parent="."]
+
+[node name="SndHeal" type="AudioStreamPlayer2D" parent="."]
+
+[node name="SndLevelUp" type="AudioStreamPlayer2D" parent="."]
+
+[node name="SndFireball" type="AudioStreamPlayer2D" parent="."]
+
+[node name="SndRumble" type="AudioStreamPlayer2D" parent="."]

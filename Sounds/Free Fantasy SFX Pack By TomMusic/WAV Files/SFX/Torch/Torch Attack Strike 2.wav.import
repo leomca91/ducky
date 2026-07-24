@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dwvn4s11cy0cc"
+path="res://.godot/imported/Torch Attack Strike 2.wav-85f1f685880abab5a45da176635b3154.sample"
+
+[deps]
+
+source_file="res://Sounds/Free Fantasy SFX Pack By TomMusic/WAV Files/SFX/Torch/Torch Attack Strike 2.wav"
+dest_files=["res://.godot/imported/Torch Attack Strike 2.wav-85f1f685880abab5a45da176635b3154.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

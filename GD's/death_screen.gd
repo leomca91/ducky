@@ -64,4 +64,4 @@ func _on_retry():
 
 func _on_quit():
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://Scenes/start_menu.tscn")
+	get_tree().change_scene_to_file("res://Scenes/title.tscn")
