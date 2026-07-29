@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cx2bk7cw48wm2"
+path="res://.godot/imported/BetterParry.wav-e1939b4b4c05a5b7d6bd68620054f8c8.sample"
+
+[deps]
+
+source_file="res://Sounds/Fantacy sounds/WAV Files/SFX/Attacks/Sword Attacks Hits and Blocks/BetterParry.wav"
+dest_files=["res://.godot/imported/BetterParry.wav-e1939b4b4c05a5b7d6bd68620054f8c8.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ogn2cghnxy2a"
+path="res://.godot/imported/Spell Impact 1.wav-4c0cc2342666c8ccd6891090e3e2df5b.sample"
+
+[deps]
+
+source_file="res://Sounds/Fantacy sounds/WAV Files/SFX/Spells/Spell Impact 1.wav"
+dest_files=["res://.godot/imported/Spell Impact 1.wav-4c0cc2342666c8ccd6891090e3e2df5b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

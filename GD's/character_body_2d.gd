@@ -87,7 +87,7 @@ func _ready():
 
 	snd_hurt.stream  = preload("res://Sounds/Hurt.wav")
 	snd_die.stream   = preload("res://Sounds/Die.wav")
-	snd_parry.stream = preload("res://Sounds/CoolRicochete.wav")
+	snd_parry.stream = preload("res://Sounds/Fantacy sounds/WAV Files/SFX/Attacks/Sword Attacks Hits and Blocks/BetterParry.wav")
 	snd_roll.stream  = preload("res://Sounds/Woosh.wav")
 
 	await get_tree().process_frame
@@ -123,11 +123,12 @@ func _input(event):
 	if is_dead:
 		return
 
+	# Left Mouse
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
-			if jab_cooldown_timer <= 0.0:
-				hold_timer         = 0.0
-				spam_hit_timer     = 0.0
+			if current_attack == "" and jab_cooldown_timer <= 0.0:
+				hold_timer = 0.0
+				spam_hit_timer = 0.0
 				jab_cooldown_timer = JAB_COOLDOWN
 				_start_attack("RightHook")
 		else:
@@ -135,41 +136,34 @@ func _input(event):
 			if current_attack == "SpamAttack":
 				current_attack = ""
 
-	if event is InputEventKey and event.pressed:
-		match event.keycode:
-			KEY_Q:
-				if not q_used and heavy_cooldown_timer <= 0.0:
-					q_used = true
-					_start_attack("Fsmash")
-					heavy_cooldown_timer = HEAVY_COOLDOWN
-			KEY_E:
-				if not e_used and heavy_cooldown_timer <= 0.0:
-					e_used = true
-					_start_attack("Ftilt")
-					heavy_cooldown_timer = HEAVY_COOLDOWN
-			KEY_R:
-				if not r_used and heavy_cooldown_timer <= 0.0:
-					r_used = true
-					_start_attack("Usmash")
-					heavy_cooldown_timer = HEAVY_COOLDOWN
-			KEY_F:
-				if not parry_used and not is_parrying and not is_jumping and heavy_cooldown_timer <= 0.0:
-					is_parrying          = true
-					parry_timer          = PARRY_WINDOW
-					parry_used           = true
-					heavy_cooldown_timer = HEAVY_COOLDOWN
-					sprite.play("Parry")
-			KEY_SHIFT:
-				_do_roll()
+	# Heavy attacks
+	if event.is_action_pressed("attack_q"):
+		if current_attack == "" and heavy_cooldown_timer <= 0.0 and not is_hurt and not is_parrying:
+			heavy_cooldown_timer = HEAVY_COOLDOWN
+			_start_attack("Fsmash")
 
-	if event is InputEventKey and not event.pressed:
-		match event.keycode:
-			KEY_Q: q_used     = false
-			KEY_E: e_used     = false
-			KEY_R: r_used     = false
-			KEY_F:
-				parry_used  = false
-				is_parrying = false
+	if event.is_action_pressed("attack_e"):
+		if current_attack == "" and heavy_cooldown_timer <= 0.0 and not is_hurt and not is_parrying:
+			heavy_cooldown_timer = HEAVY_COOLDOWN
+			_start_attack("Ftilt")
+
+	if event.is_action_pressed("attack_r"):
+		if current_attack == "" and heavy_cooldown_timer <= 0.0 and not is_hurt and not is_parrying:
+			heavy_cooldown_timer = HEAVY_COOLDOWN
+			_start_attack("Usmash")
+
+	# Parry
+	if event.is_action_pressed("parry"):
+		if not is_parrying and not is_hurt and not is_dead:
+			current_attack = ""
+			is_parrying = true
+			parry_timer = PARRY_WINDOW
+			sprite.play("Parry")
+
+	# Roll
+	if event.is_action_pressed("roll"):
+		if not is_hurt and not is_parrying:
+			_do_roll()
 
 func _do_roll():
 	if is_rolling or roll_cooldown_timer > 0.0:

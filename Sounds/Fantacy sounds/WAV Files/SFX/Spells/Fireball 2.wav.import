@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://fm8tynnlmvap"
+path="res://.godot/imported/Fireball 2.wav-a3b3afc8cc437a9c3bac8e5a1bd2fba5.sample"
+
+[deps]
+
+source_file="res://Sounds/Fantacy sounds/WAV Files/SFX/Spells/Fireball 2.wav"
+dest_files=["res://.godot/imported/Fireball 2.wav-a3b3afc8cc437a9c3bac8e5a1bd2fba5.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
