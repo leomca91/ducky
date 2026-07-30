@@ -22,6 +22,7 @@ const ATTACK_SLOW        = 0.3
 const MAX_HEALTH         = 100
 const PARRY_HEAL         = 7
 const PARRY_WINDOW       = 0.3
+const PARRY_COOLDOWN     = 1.5 
 const INVINCIBLE_TIME    = 0.5
 const HIT_REACTION_DELAY = 0.2
 const BASE_DAMAGE_TAKEN  = 11
@@ -63,10 +64,13 @@ var invincible_timer     = 0.0
 var is_parrying          = false
 var parry_timer          = 0.0
 var parry_used           = false
+
+var shared_cooldown_timer = 0.0
+var current_max_cooldown  = 1.5 
+
 var health               = MAX_HEALTH
 var hud                  = null
 var spam_hit_timer       = 0.0
-var heavy_cooldown_timer = 0.0
 var cooldown_icon        = null
 var jab_cooldown_timer   = 0.0
 
@@ -74,11 +78,11 @@ var q_used               = false
 var e_used               = false
 var r_used               = false
 
-@onready var sprite       = $AnimatedSprite2D
-@onready var snd_hurt     = $SndHurt
-@onready var snd_die      = $SndDie
-@onready var snd_parry    = $SndParry
-@onready var snd_roll     = $SndRoll
+@onready var sprite      = $AnimatedSprite2D
+@onready var snd_hurt    = $SndHurt
+@onready var snd_die     = $SndDie
+@onready var snd_parry   = $SndParry
+@onready var snd_roll    = $SndRoll
 
 func _ready():
 	sprite.animation_finished.connect(_on_animation_finished)
@@ -112,10 +116,11 @@ func _on_animation_finished():
 			is_rolling     = false
 			current_attack = ""
 		"Hurt":
-			is_hurt        = false
+			is_hurt        = false # Keep this here for visual consistency if the animation finishes normally
 		"Parry":
 			is_parrying    = false
 			parry_timer    = 0.0
+			parry_used     = false
 		"Death":
 			pass
 
@@ -138,26 +143,32 @@ func _input(event):
 
 	# Heavy attacks
 	if event.is_action_pressed("attack_q"):
-		if current_attack == "" and heavy_cooldown_timer <= 0.0 and not is_hurt and not is_parrying:
-			heavy_cooldown_timer = HEAVY_COOLDOWN
+		if current_attack == "" and shared_cooldown_timer <= 0.0 and not is_hurt and not is_parrying:
+			shared_cooldown_timer = HEAVY_COOLDOWN
+			current_max_cooldown  = HEAVY_COOLDOWN
 			_start_attack("Fsmash")
 
 	if event.is_action_pressed("attack_e"):
-		if current_attack == "" and heavy_cooldown_timer <= 0.0 and not is_hurt and not is_parrying:
-			heavy_cooldown_timer = HEAVY_COOLDOWN
+		if current_attack == "" and shared_cooldown_timer <= 0.0 and not is_hurt and not is_parrying:
+			shared_cooldown_timer = HEAVY_COOLDOWN
+			current_max_cooldown  = HEAVY_COOLDOWN
 			_start_attack("Ftilt")
 
 	if event.is_action_pressed("attack_r"):
-		if current_attack == "" and heavy_cooldown_timer <= 0.0 and not is_hurt and not is_parrying:
-			heavy_cooldown_timer = HEAVY_COOLDOWN
+		if current_attack == "" and shared_cooldown_timer <= 0.0 and not is_hurt and not is_parrying:
+			shared_cooldown_timer = HEAVY_COOLDOWN
+			current_max_cooldown  = HEAVY_COOLDOWN
 			_start_attack("Usmash")
 
 	# Parry
 	if event.is_action_pressed("parry"):
-		if not is_parrying and not is_hurt and not is_dead:
+		if not is_parrying and not is_hurt and not is_dead and shared_cooldown_timer <= 0.0:
 			current_attack = ""
 			is_parrying = true
+			is_rolling = false
 			parry_timer = PARRY_WINDOW
+			shared_cooldown_timer = PARRY_COOLDOWN
+			current_max_cooldown  = PARRY_COOLDOWN
 			sprite.play("Parry")
 
 	# Roll
@@ -226,11 +237,16 @@ func _physics_process(delta):
 	if is_dead:
 		return
 
+	# BULLETPROOF FIX: We now force is_hurt to false if i-frames run out
 	if invincible_timer > 0.0:
 		invincible_timer -= delta
 		sprite.modulate.a = 0.5 if fmod(invincible_timer, 0.1) > 0.05 else 1.0
+		if invincible_timer <= 0.0:
+			invincible_timer = 0.0
+			is_hurt = false
 	else:
 		sprite.modulate.a = 1.0
+		is_hurt = false # Extra failsafe to ensure it never gets permanently stuck
 
 	if jab_cooldown_timer > 0.0 and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		jab_cooldown_timer -= delta
@@ -242,18 +258,27 @@ func _physics_process(delta):
 		if roll_cooldown_timer < 0.0:
 			roll_cooldown_timer = 0.0
 
-	if heavy_cooldown_timer > 0.0:
-		heavy_cooldown_timer -= delta
-		if heavy_cooldown_timer < 0.0:
-			heavy_cooldown_timer = 0.0
-		var pct   = 1.0 - (heavy_cooldown_timer / HEAVY_COOLDOWN)
-		var frame = int(pct * COOLDOWN_FRAMES)
-		frame     = clamp(frame, 0, COOLDOWN_FRAMES)
+	# ----------------------------------------------------
+	# SHARED COOLDOWN UI LOGIC
+	# ----------------------------------------------------
+	var max_cooldown_pct = 0.0
+	if shared_cooldown_timer > 0.0:
+		shared_cooldown_timer -= delta
+		if shared_cooldown_timer < 0.0:
+			shared_cooldown_timer = 0.0
+		if current_max_cooldown > 0.0:
+			max_cooldown_pct = shared_cooldown_timer / current_max_cooldown
+
+	if max_cooldown_pct > 0.0:
+		var visual_pct = 1.0 - max_cooldown_pct 
+		var frame = int(visual_pct * COOLDOWN_FRAMES)
+		frame = clamp(frame, 0, COOLDOWN_FRAMES)
 		if cooldown_icon:
 			cooldown_icon.frame = frame
 	else:
 		if cooldown_icon:
 			cooldown_icon.frame = COOLDOWN_FRAMES
+	# ----------------------------------------------------
 
 	if is_parrying and parry_timer > 0.0:
 		parry_timer -= delta
@@ -299,6 +324,7 @@ func _physics_process(delta):
 		if roll_timer <= 0.0:
 			is_rolling     = false
 			current_attack = ""
+			is_parrying    = false 
 	else:
 		var dir_x  = Input.get_axis("move_left", "move_right")
 		var spd    = SPEED * CROUCH_SPEED_MULT if is_crouching else SPEED * attack_mult
@@ -332,6 +358,7 @@ func _physics_process(delta):
 			is_holding_jump = true
 			visual_offset   = 0.0
 			current_attack  = ""
+			is_parrying     = false 
 			sprite.play("Jump")
 		elif flap_count < MAX_FLAPS:
 			flap_count     += 1
@@ -412,12 +439,20 @@ func _resolve_hit_with_grace(knockback_dir: float):
 
 	is_hurt          = true
 	invincible_timer = INVINCIBLE_TIME
-	health          -= BASE_DAMAGE_TAKEN
+	current_attack   = ""
+	is_parrying      = false
+	is_rolling       = false
+
+	var actual_damage = BASE_DAMAGE_TAKEN
+	if is_jumping:
+		actual_damage = int(actual_damage * 0.6)
+
+	health -= actual_damage
 	sprite.play("Hurt")
 	snd_hurt.play()
 
 	if hud:
-		hud.take_damage(BASE_DAMAGE_TAKEN)
+		hud.take_damage(actual_damage) 
 
 	if health <= 0:
 		die()

@@ -18,6 +18,9 @@ const HEAL_FAILSAFE_TIME = 2.0
 const WEIGHT             = 9.0
 const SLIDE_FRICTION     = 8.0
 
+# Warning is now halved to make the fight harder!
+const ATTACK_WARN        = 0.25 
+
 var health               = MAX_HEALTH
 var speed                = BASE_SPEED
 var player               = null
@@ -37,6 +40,11 @@ var is_flashing          = false
 var boss_hud             = null
 var invincible_timer     = 0.0
 var slide_velocity       = 0.0
+
+# Warning variables
+var is_warning           = false
+var warn_timer           = 0.0
+var pending_attack       = ""
 
 @onready var sprite        = $AnimatedSprite2D
 @onready var snd_ribbet    = $SndRibbet
@@ -98,7 +106,7 @@ func _on_animation_finished():
 			is_healing      = false
 			heal_anim_timer = 0.0
 			sprite.play("Idle")
-			snd_levelup.play()    # plays after heal finishes — level up sound
+			snd_levelup.play()
 
 func _physics_process(delta):
 	if is_dead or player == null:
@@ -131,6 +139,23 @@ func _physics_process(delta):
 			is_flashing = false
 			_clear_flash()
 
+	# Handles the rapid warning flash before striking
+	if is_warning:
+		warn_timer -= delta
+		# Upped to 40.0 so it pulses fast enough to see in 0.25 seconds
+		var pulse = abs(sin(warn_timer * 40.0))
+		(sprite.material as ShaderMaterial).set_shader_parameter(
+			"flash_color", Color(0.2, 0.4, 1.0, pulse * 0.8) 
+		)
+		velocity.x = 0
+		if warn_timer <= 0.0:
+			is_warning = false
+			_clear_flash()
+			if pending_attack == "tongue":
+				_do_tongue()
+			elif pending_attack == "spit":
+				_do_spit()
+
 	if invincible_timer > 0.0:
 		invincible_timer -= delta
 
@@ -138,7 +163,7 @@ func _physics_process(delta):
 
 	_check_heal()
 
-	if not is_attacking and not is_healing:
+	if not is_attacking and not is_healing and not is_warning:
 		var hdist      = abs(global_position.x - player.global_position.x)
 		var depth_diff = player.position.y - position.y
 
@@ -146,9 +171,9 @@ func _physics_process(delta):
 
 		if attack_timer <= 0.0:
 			if hdist <= TONGUE_RANGE:
-				_do_tongue()
+				_start_warning("tongue")
 			elif hdist <= SPIT_RANGE and hdist > SPIT_MIN_RANGE:
-				_do_spit()
+				_start_warning("spit")
 
 	if is_attacking:
 		attack_anim_timer += delta
@@ -198,6 +223,7 @@ func _check_heal():
 func _do_heal():
 	is_healing       = true
 	is_attacking     = false
+	is_warning       = false 
 	invincible_timer = 3.0
 	heal_anim_timer  = 0.0
 	velocity.x       = 0
@@ -209,6 +235,13 @@ func _do_heal():
 	snd_rumble.play()
 	if boss_hud:
 		boss_hud.heal_to_full()
+
+func _start_warning(attack_type: String):
+	is_warning     = true
+	warn_timer     = ATTACK_WARN
+	pending_attack = attack_type
+	velocity.x     = 0
+	sprite.play("Idle")
 
 func _do_tongue():
 	is_attacking      = true
@@ -310,7 +343,7 @@ func _die():
 	Engine.time_scale = 1.0
 
 	var win_screen_scene = load("res://Scenes/win_screen_boss.tscn")
-	var win_screen        = win_screen_scene.instantiate()
+	var win_screen       = win_screen_scene.instantiate()
 	get_tree().root.add_child(win_screen)
 
 func _clear_flash():
