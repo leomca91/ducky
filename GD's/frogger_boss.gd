@@ -18,7 +18,6 @@ const HEAL_FAILSAFE_TIME = 2.0
 const WEIGHT             = 9.0
 const SLIDE_FRICTION     = 8.0
 
-# Warning is now halved to make the fight harder!
 const ATTACK_WARN        = 0.25 
 
 var health               = MAX_HEALTH
@@ -41,7 +40,6 @@ var boss_hud             = null
 var invincible_timer     = 0.0
 var slide_velocity       = 0.0
 
-# Warning variables
 var is_warning           = false
 var warn_timer           = 0.0
 var pending_attack       = ""
@@ -139,10 +137,8 @@ func _physics_process(delta):
 			is_flashing = false
 			_clear_flash()
 
-	# Handles the rapid warning flash before striking
 	if is_warning:
 		warn_timer -= delta
-		# Upped to 40.0 so it pulses fast enough to see in 0.25 seconds
 		var pulse = abs(sin(warn_timer * 40.0))
 		(sprite.material as ShaderMaterial).set_shader_parameter(
 			"flash_color", Color(0.2, 0.4, 1.0, pulse * 0.8) 
@@ -200,6 +196,10 @@ func _move_toward_player(depth_diff: float):
 		sprite.flip_h = dir < 0
 		if sprite.animation != "Move":
 			sprite.play("Move")
+		
+		# NEW: Trigger a continuous light screen rumble while he walks!
+		if player and player.has_method("apply_screen_shake"):
+			player.apply_screen_shake(2.0, 0.1)
 	else:
 		velocity.x = 0
 		if sprite.animation != "Idle" and not is_attacking:
@@ -233,6 +233,11 @@ func _do_heal():
 	sprite.play("Heal")
 	snd_heal.play()
 	snd_rumble.play()
+	
+	# Add a huge shake when he heals!
+	if player and player.has_method("apply_screen_shake"):
+		player.apply_screen_shake(10.0, 1.0)
+		
 	if boss_hud:
 		boss_hud.heal_to_full()
 
@@ -250,6 +255,11 @@ func _do_tongue():
 	velocity.x        = 0
 	sprite.play("Tongue")
 	snd_ribbet.play()
+	
+	# Medium shake for the tongue attack
+	if player and player.has_method("apply_screen_shake"):
+		player.apply_screen_shake(5.0, 0.2)
+		
 	_tongue_damage()
 
 func _tongue_damage():
@@ -269,6 +279,11 @@ func _do_spit():
 	velocity.x        = 0
 	sprite.play("Spit")
 	snd_fireball.play()
+	
+	# Medium shake for the spit attack
+	if player and player.has_method("apply_screen_shake"):
+		player.apply_screen_shake(4.0, 0.2)
+		
 	_spit_projectile()
 
 func _spit_projectile():
@@ -337,6 +352,10 @@ func _die():
 	sprite.play("Hurt")
 
 	Engine.time_scale = 0.3
+	
+	# Massive slow-motion shake when he dies!
+	if player and player.has_method("apply_screen_shake"):
+		player.apply_screen_shake(15.0, 1.5)
 
 	await get_tree().create_timer(1.5).timeout
 

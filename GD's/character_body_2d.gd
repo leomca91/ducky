@@ -78,6 +78,11 @@ var q_used               = false
 var e_used               = false
 var r_used               = false
 
+# NEW: Camera Shake Variables
+var camera: Camera2D     = null
+var shake_intensity      = 0.0
+var shake_timer          = 0.0
+
 @onready var sprite      = $AnimatedSprite2D
 @onready var snd_hurt    = $SndHurt
 @onready var snd_die     = $SndDie
@@ -94,6 +99,9 @@ func _ready():
 	snd_parry.stream = preload("res://Sounds/Fantacy sounds/WAV Files/SFX/Attacks/Sword Attacks Hits and Blocks/BetterParry.wav")
 	snd_roll.stream  = preload("res://Sounds/Woosh.wav")
 
+	# NEW: Safely grab the camera if it exists
+	camera = get_node_or_null("Camera2D")
+
 	await get_tree().process_frame
 	hud = get_tree().get_first_node_in_group("hud")
 	if hud:
@@ -103,6 +111,13 @@ func _ready():
 			cooldown_icon.stop()
 			cooldown_icon.scale = Vector2(2, 2)
 			cooldown_icon.frame = COOLDOWN_FRAMES
+
+# NEW: The function the boss calls to shake the screen
+func apply_screen_shake(intensity: float, duration: float):
+	# This automatically grabs whatever camera is currently active in your scene!
+	var cam = get_viewport().get_camera_2d()
+	if cam and cam.has_method("apply_screen_shake"):
+		cam.apply_screen_shake(intensity, duration)
 
 func _on_animation_finished():
 	match sprite.animation:
@@ -116,7 +131,7 @@ func _on_animation_finished():
 			is_rolling     = false
 			current_attack = ""
 		"Hurt":
-			is_hurt        = false # Keep this here for visual consistency if the animation finishes normally
+			is_hurt        = false 
 		"Parry":
 			is_parrying    = false
 			parry_timer    = 0.0
@@ -128,7 +143,6 @@ func _input(event):
 	if is_dead:
 		return
 
-	# Left Mouse
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			if current_attack == "" and jab_cooldown_timer <= 0.0:
@@ -141,7 +155,6 @@ func _input(event):
 			if current_attack == "SpamAttack":
 				current_attack = ""
 
-	# Heavy attacks
 	if event.is_action_pressed("attack_q"):
 		if current_attack == "" and shared_cooldown_timer <= 0.0 and not is_hurt and not is_parrying:
 			shared_cooldown_timer = HEAVY_COOLDOWN
@@ -160,7 +173,6 @@ func _input(event):
 			current_max_cooldown  = HEAVY_COOLDOWN
 			_start_attack("Usmash")
 
-	# Parry
 	if event.is_action_pressed("parry"):
 		if not is_parrying and not is_hurt and not is_dead and shared_cooldown_timer <= 0.0:
 			current_attack = ""
@@ -171,7 +183,6 @@ func _input(event):
 			current_max_cooldown  = PARRY_COOLDOWN
 			sprite.play("Parry")
 
-	# Roll
 	if event.is_action_pressed("roll"):
 		if not is_hurt and not is_parrying:
 			_do_roll()
@@ -237,7 +248,6 @@ func _physics_process(delta):
 	if is_dead:
 		return
 
-	# BULLETPROOF FIX: We now force is_hurt to false if i-frames run out
 	if invincible_timer > 0.0:
 		invincible_timer -= delta
 		sprite.modulate.a = 0.5 if fmod(invincible_timer, 0.1) > 0.05 else 1.0
@@ -246,7 +256,7 @@ func _physics_process(delta):
 			is_hurt = false
 	else:
 		sprite.modulate.a = 1.0
-		is_hurt = false # Extra failsafe to ensure it never gets permanently stuck
+		is_hurt = false 
 
 	if jab_cooldown_timer > 0.0 and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		jab_cooldown_timer -= delta
@@ -258,9 +268,6 @@ func _physics_process(delta):
 		if roll_cooldown_timer < 0.0:
 			roll_cooldown_timer = 0.0
 
-	# ----------------------------------------------------
-	# SHARED COOLDOWN UI LOGIC
-	# ----------------------------------------------------
 	var max_cooldown_pct = 0.0
 	if shared_cooldown_timer > 0.0:
 		shared_cooldown_timer -= delta
@@ -278,7 +285,6 @@ func _physics_process(delta):
 	else:
 		if cooldown_icon:
 			cooldown_icon.frame = COOLDOWN_FRAMES
-	# ----------------------------------------------------
 
 	if is_parrying and parry_timer > 0.0:
 		parry_timer -= delta
@@ -400,6 +406,16 @@ func _physics_process(delta):
 
 	_update_animation()
 
+	# NEW: Process the camera shake offset
+	if shake_timer > 0.0:
+		shake_timer -= delta
+		if camera:
+			camera.offset = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * shake_intensity
+	else:
+		if camera:
+			camera.offset = Vector2.ZERO
+
+
 func _check_platforms(new_y: float) -> bool:
 	var platforms = get_tree().get_nodes_in_group("platforms")
 	for platform in platforms:
@@ -442,6 +458,9 @@ func _resolve_hit_with_grace(knockback_dir: float):
 	current_attack   = ""
 	is_parrying      = false
 	is_rolling       = false
+	
+	# Add a big screen shake when the player gets hit!
+	apply_screen_shake(8.0, 0.25)
 
 	var actual_damage = BASE_DAMAGE_TAKEN
 	if is_jumping:
