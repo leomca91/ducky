@@ -1,4 +1,4 @@
-[gd_scene load_steps=62 format=3 uid="uid://b5wje8ix8lns8"]
+[gd_scene load_steps=63 format=3 uid="uid://b5wje8ix8lns8"]
 
 [ext_resource type="Script" uid="uid://b8ovnq6px1bkl" path="res://GD's/frogger_boss.gd" id="1_lo86f"]
 [ext_resource type="Texture2D" uid="uid://bw1pkv71yhdak" path="res://Sprites/Frogger/frogger_heal.png" id="2_g6uuc"]
@@ -412,6 +412,9 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_lv7nk"]
+radius = 1.41421
+
 [node name="FroggerBoss" type="CharacterBody2D"]
 script = ExtResource("1_lo86f")
 
@@ -420,6 +423,9 @@ position = Vector2(0, -46)
 scale = Vector2(1, 0.992188)
 sprite_frames = SubResource("SpriteFrames_0biml")
 animation = &"Hurt"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_lv7nk")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
 position = Vector2(1, 1)

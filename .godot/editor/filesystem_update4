@@ -1,9 +1,7 @@
-res://Scenes/frogger_boss.tscn
-res://GD's/character_body_2d.gd
-res://GD's/frogger_boss.gd
 res://Scenes/game.tscn
 res://Scenes/player.tscn
 res://Scenes/boss_room.tscn
+res://Scenes/frogger_boss.tscn
 res://Scenes/frog_spit.tscn
 res://Scenes/Burgerenemie.tscn
 res://Scenes/HUD.tscn
@@ -15,5 +13,3 @@ res://Scenes/title.tscn
 res://Scenes/death_screen.tscn
 res://Scenes/pause_menu.tscn
 res://Scenes/win_screen_boss.tscn
-res://GD's/camera_2d.gd
-res://GD's/camera_boss.gd
