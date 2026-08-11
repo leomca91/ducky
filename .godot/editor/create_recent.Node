@@ -1,14 +1,14 @@
+VisibleOnScreenNotifier2D
+AnimatedSprite2D
+Node
 CollisionShape2D
 AudioStreamPlayer2D
-AnimatedSprite2D
 CanvasLayer
 Label
 Sprite2D
 Area2D
-VisibleOnScreenNotifier2D
 VisibleOnScreenEnabler2D
 CharacterBody2D
 Camera2D
 ColorRect
 NavigationRegion2D
-Node2D

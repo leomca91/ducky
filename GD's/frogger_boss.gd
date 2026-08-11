@@ -7,7 +7,7 @@ const ATTACK_RATE        = 2.0
 const TONGUE_RANGE       = 80.0
 const SPIT_RANGE         = 250.0
 const SPIT_MIN_RANGE     = 90.0
-const MAX_HEALTH         = 300
+const MAX_HEALTH         = 100
 const HEAL_THRESHOLD_1   = 0.33
 const HEAL_THRESHOLD_2   = 0.20
 const HEAL_THRESHOLD_3   = 0.10
@@ -197,7 +197,7 @@ func _move_toward_player(depth_diff: float):
 		if sprite.animation != "Move":
 			sprite.play("Move")
 		
-		# NEW: Trigger a continuous light screen rumble while he walks!
+		# Trigger a continuous light screen rumble while he walks!
 		if player and player.has_method("apply_screen_shake"):
 			player.apply_screen_shake(2.0, 0.1)
 	else:
@@ -353,17 +353,35 @@ func _die():
 
 	Engine.time_scale = 0.3
 	
-	# Massive slow-motion shake when he dies!
 	if player and player.has_method("apply_screen_shake"):
 		player.apply_screen_shake(15.0, 1.5)
 
+	# Start fading to black while the slow-mo happens!
+	_fade_to_black()
+
+	# Wait for the slow-mo death animation to finish (this will sync perfectly with the fade tween)
 	await get_tree().create_timer(1.5).timeout
 
 	Engine.time_scale = 1.0
 
-	var win_screen_scene = load("res://Scenes/win_screen_boss.tscn")
-	var win_screen       = win_screen_scene.instantiate()
-	get_tree().root.add_child(win_screen)
+	# Teleport to the new level!
+	get_tree().change_scene_to_file("res://Scenes/level_2.tscn")
+
+# --- NEW: FADE TO BLACK FUNCTION ---
+func _fade_to_black():
+	var canvas = CanvasLayer.new()
+	canvas.layer = 100 # Ensure it draws over everything
+	get_tree().current_scene.add_child(canvas)
+	
+	var black_screen = ColorRect.new()
+	black_screen.color = Color(0, 0, 0, 0) # Start fully transparent
+	black_screen.set_anchors_preset(Control.PRESET_FULL_RECT) # Cover the entire screen
+	canvas.add_child(black_screen)
+	
+	var fade_tween = get_tree().create_tween()
+	# By default, tweens use the Engine.time_scale. 
+	# Setting it to 1.5 matches the 1.5 scaled seconds in your create_timer above!
+	fade_tween.tween_property(black_screen, "color:a", 1.0, 1.5)
 
 func _clear_flash():
 	(sprite.material as ShaderMaterial).set_shader_parameter(

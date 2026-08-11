@@ -1,4 +1,7 @@
 res://Scenes/game.tscn
+res://carrot_enemy.gd
+res://Scenes/level_2.tscn
+res://Scenes/carrot_enemy.tscn
 res://Scenes/player.tscn
 res://Scenes/boss_room.tscn
 res://Scenes/frogger_boss.tscn
@@ -13,3 +16,4 @@ res://Scenes/title.tscn
 res://Scenes/death_screen.tscn
 res://Scenes/pause_menu.tscn
 res://Scenes/win_screen_boss.tscn
+res://GD's/frogger_boss.gd

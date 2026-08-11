@@ -1,10 +1,9 @@
-[gd_scene load_steps=16 format=4 uid="uid://dk8j344o0qxs0"]
+[gd_scene load_steps=15 format=4 uid="uid://dk8j344o0qxs0"]
 
 [ext_resource type="PackedScene" uid="uid://dsae3ukl76xob" path="res://Scenes/player.tscn" id="1_ebmjs"]
 [ext_resource type="Texture2D" uid="uid://7cocck5dl76i" path="res://Sprites/Tilemaps/azul_tiles.png" id="1_wrm1d"]
 [ext_resource type="Texture2D" uid="uid://chbkth5cqm4fe" path="res://Sprites/Tilemaps/kitchen_v1.png" id="2_3dryh"]
 [ext_resource type="PackedScene" uid="uid://df0qbngwc7ym1" path="res://Scenes/Burgerenemie.tscn" id="4_3dryh"]
-[ext_resource type="PackedScene" uid="uid://c3ut0tsdwha6w" path="res://Scenes/Platform.tscn" id="5_v158k"]
 [ext_resource type="Script" uid="uid://kwjdgftnjodd" path="res://GD's/camera_2d.gd" id="5_wowpa"]
 [ext_resource type="PackedScene" uid="uid://bow8e7eib3mjx" path="res://Scenes/HUD.tscn" id="6_i6g32"]
 [ext_resource type="PackedScene" uid="uid://cepgwov22ush3" path="res://Scenes/CrabEnemy.tscn" id="7_1l0tm"]
@@ -12,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://deum7f2rksw2u" path="res://Scenes/pause_menu.tscn" id="10_o5yvi"]
 [ext_resource type="PackedScene" uid="uid://ckmijylpba56s" path="res://Scenes/death_screen.tscn" id="11_rku1e"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v158k"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ldgsr"]
 texture = ExtResource("1_wrm1d")
 0:0/0 = 0
 1:0/0 = 0
@@ -35,7 +34,7 @@ texture = ExtResource("1_wrm1d")
 2:4/0 = 0
 3:4/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h4fw4"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o5yvi"]
 texture = ExtResource("2_3dryh")
 0:0/0 = 0
 1:0/0 = 0
@@ -936,8 +935,8 @@ texture = ExtResource("2_3dryh")
 35:35/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_1l0tm"]
-sources/1 = SubResource("TileSetAtlasSource_v158k")
-sources/2 = SubResource("TileSetAtlasSource_h4fw4")
+sources/1 = SubResource("TileSetAtlasSource_ldgsr")
+sources/2 = SubResource("TileSetAtlasSource_o5yvi")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ldgsr"]
 size = Vector2(96, 272)
@@ -965,9 +964,6 @@ position = Vector2(682, 401)
 
 [node name="Burgerenemie3" parent="Enemies" instance=ExtResource("4_3dryh")]
 position = Vector2(761, 324)
-
-[node name="Platform" parent="Enemies" instance=ExtResource("5_v158k")]
-position = Vector2(224, 363)
 
 [node name="Camera2D" type="Camera2D" parent="."]
 script = ExtResource("5_wowpa")
