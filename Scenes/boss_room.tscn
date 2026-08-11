@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=4 uid="uid://bj6hmga20l33y"]
+[gd_scene load_steps=14 format=4 uid="uid://bj6hmga20l33y"]
 
 [ext_resource type="Texture2D" uid="uid://7cocck5dl76i" path="res://Sprites/Tilemaps/azul_tiles.png" id="1_q04ek"]
 [ext_resource type="Texture2D" uid="uid://chbkth5cqm4fe" path="res://Sprites/Tilemaps/kitchen_v1.png" id="2_l7on7"]
@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bow8e7eib3mjx" path="res://Scenes/HUD.tscn" id="7_bnrw0"]
 [ext_resource type="PackedScene" uid="uid://ckmijylpba56s" path="res://Scenes/death_screen.tscn" id="8_dc5tq"]
 [ext_resource type="PackedScene" uid="uid://deum7f2rksw2u" path="res://Scenes/pause_menu.tscn" id="9_ro8b5"]
+[ext_resource type="PackedScene" uid="uid://dpnjbu7lweijv" path="res://Scenes/win_screen_boss.tscn" id="10_ro8b5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_chy0o"]
 texture = ExtResource("1_q04ek")
@@ -960,3 +961,5 @@ script = ExtResource("4_djbyv")
 [node name="DeathScreen" parent="." instance=ExtResource("8_dc5tq")]
 
 [node name="PauseMenu" parent="." instance=ExtResource("9_ro8b5")]
+
+[node name="WinScreenBoss" parent="." instance=ExtResource("10_ro8b5")]

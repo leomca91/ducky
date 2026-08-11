@@ -7,7 +7,7 @@ const ATTACK_RATE        = 2.0
 const TONGUE_RANGE       = 80.0
 const SPIT_RANGE         = 250.0
 const SPIT_MIN_RANGE     = 90.0
-const MAX_HEALTH         = 100
+const MAX_HEALTH         = 300
 const HEAL_THRESHOLD_1   = 0.33
 const HEAL_THRESHOLD_2   = 0.20
 const HEAL_THRESHOLD_3   = 0.10
@@ -197,7 +197,6 @@ func _move_toward_player(depth_diff: float):
 		if sprite.animation != "Move":
 			sprite.play("Move")
 		
-		# Trigger a continuous light screen rumble while he walks!
 		if player and player.has_method("apply_screen_shake"):
 			player.apply_screen_shake(2.0, 0.1)
 	else:
@@ -234,7 +233,6 @@ func _do_heal():
 	snd_heal.play()
 	snd_rumble.play()
 	
-	# Add a huge shake when he heals!
 	if player and player.has_method("apply_screen_shake"):
 		player.apply_screen_shake(10.0, 1.0)
 		
@@ -256,7 +254,6 @@ func _do_tongue():
 	sprite.play("Tongue")
 	snd_ribbet.play()
 	
-	# Medium shake for the tongue attack
 	if player and player.has_method("apply_screen_shake"):
 		player.apply_screen_shake(5.0, 0.2)
 		
@@ -280,7 +277,6 @@ func _do_spit():
 	sprite.play("Spit")
 	snd_fireball.play()
 	
-	# Medium shake for the spit attack
 	if player and player.has_method("apply_screen_shake"):
 		player.apply_screen_shake(4.0, 0.2)
 		
@@ -346,6 +342,26 @@ func _calculate_knockback(amount: int, attack_type: String) -> float:
 		_:
 			return 2.0 * weight_factor
 
+func _clear_flash():
+	(sprite.material as ShaderMaterial).set_shader_parameter(
+		"flash_color", Color(1, 1, 1, 0)
+	)
+
+# --- THE FIX STARTS HERE ---
+
+func _fade_to_black():
+	var canvas = CanvasLayer.new()
+	canvas.layer = 99 # Placed just under the win screen!
+	get_tree().current_scene.add_child(canvas)
+	
+	var black_screen = ColorRect.new()
+	black_screen.color = Color(0, 0, 0, 0) 
+	black_screen.set_anchors_preset(Control.PRESET_FULL_RECT)
+	canvas.add_child(black_screen)
+	
+	var fade_tween = get_tree().create_tween()
+	fade_tween.tween_property(black_screen, "color:a", 1.0, 1.5)
+
 func _die():
 	is_dead    = true
 	velocity.x = 0
@@ -356,34 +372,19 @@ func _die():
 	if player and player.has_method("apply_screen_shake"):
 		player.apply_screen_shake(15.0, 1.5)
 
-	# Start fading to black while the slow-mo happens!
+	# FADE TO BLACK TRIGGERS HERE
 	_fade_to_black()
 
-	# Wait for the slow-mo death animation to finish (this will sync perfectly with the fade tween)
+	# Wait for the slow-mo death animation & fade to finish
 	await get_tree().create_timer(1.5).timeout
 
 	Engine.time_scale = 1.0
 
-	# Teleport to the new level!
-	get_tree().change_scene_to_file("res://Scenes/level_2.tscn")
-
-# --- NEW: FADE TO BLACK FUNCTION ---
-func _fade_to_black():
-	var canvas = CanvasLayer.new()
-	canvas.layer = 100 # Ensure it draws over everything
-	get_tree().current_scene.add_child(canvas)
-	
-	var black_screen = ColorRect.new()
-	black_screen.color = Color(0, 0, 0, 0) # Start fully transparent
-	black_screen.set_anchors_preset(Control.PRESET_FULL_RECT) # Cover the entire screen
-	canvas.add_child(black_screen)
-	
-	var fade_tween = get_tree().create_tween()
-	# By default, tweens use the Engine.time_scale. 
-	# Setting it to 1.5 matches the 1.5 scaled seconds in your create_timer above!
-	fade_tween.tween_property(black_screen, "color:a", 1.0, 1.5)
-
-func _clear_flash():
-	(sprite.material as ShaderMaterial).set_shader_parameter(
-		"flash_color", Color(1, 1, 1, 0)
-	)
+	# Find the win screen and show it!
+	var win_screen = get_tree().get_first_node_in_group("win_screen")
+	if win_screen:
+		win_screen.show_win_screen()
+	else:
+		# WARNING: If you see this in your output log, it means you forgot to drag the Win Screen into the Boss scene!
+		print("ERROR: Win Screen not found! Loading Level 2 automatically.")
+		get_tree().change_scene_to_file("res://Scenes/level_2.tscn")

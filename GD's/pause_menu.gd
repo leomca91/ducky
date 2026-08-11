@@ -64,7 +64,7 @@ func _ready():
 	add_child(quit_btn)
 
 func _input(event):
-	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+	if event is InputEventKey and event.pressed and event.keycode == KEY_P:
 		_toggle_pause()
 
 func _toggle_pause():
@@ -72,11 +72,11 @@ func _toggle_pause():
 		_on_resume()
 	else:
 		visible           = true
-		get_tree().paused  = true
+		get_tree().paused = true
 
 func _on_resume():
 	visible           = false
-	get_tree().paused  = false
+	get_tree().paused = false
 
 func _on_restart():
 	get_tree().paused = false
@@ -84,4 +84,4 @@ func _on_restart():
 
 func _on_quit():
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://Scenes/start_menu.tscn")
+	get_tree().change_scene_to_file("res://Scenes/title.tscn")

@@ -17,3 +17,6 @@ res://Scenes/death_screen.tscn
 res://Scenes/pause_menu.tscn
 res://Scenes/win_screen_boss.tscn
 res://GD's/frogger_boss.gd
+res://GD's/pause_menu.gd
+res://GD's/death_screen.gd
+res://GD's/win_screen_boss.gd

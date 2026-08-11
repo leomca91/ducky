@@ -1693,6 +1693,4 @@ animations = [{
 [node name="Effects" type="AnimatedSprite2D"]
 position = Vector2(0, -1)
 sprite_frames = SubResource("SpriteFrames_ex2br")
-animation = &"new_animation_1"
-frame = 5
-frame_progress = 1.0
+animation = &"1"

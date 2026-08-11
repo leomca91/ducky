@@ -57,7 +57,6 @@ func _ready():
 	
 	sword.rotation_degrees = 0
 	
-	sprite.animation_finished.connect(_on_animation_finished)
 	sprite.play("Idle") 
 	notifier.screen_entered.connect(_on_screen_entered)
 
@@ -69,12 +68,6 @@ func _ready():
 
 func _on_screen_entered():
 	is_active = true
-
-func _on_animation_finished():
-	if sprite.animation == "Attack": 
-		is_attacking      = false
-		attack_anim_timer = 0.0
-		sprite.play("Idle") 
 
 func _physics_process(delta):
 	if is_dead or player == null:
@@ -113,7 +106,8 @@ func _physics_process(delta):
 
 	if is_attacking:
 		attack_anim_timer += delta
-		if attack_anim_timer > 2.0:
+		# Lowered this to 0.5 so the carrot resets right after the sword tween finishes
+		if attack_anim_timer > 0.5:
 			is_attacking      = false
 			attack_anim_timer = 0.0
 
@@ -127,9 +121,6 @@ func _physics_process(delta):
 	if hdist <= ATTACK_RANGE and on_same_plane:
 		if attack_timer <= 0.0 and not is_attacking and not is_warning:
 			_start_warning()
-		else:
-			if not is_attacking and not is_warning:
-				sprite.play("Idle") 
 	else:
 		if is_attacking and hdist > ATTACK_RANGE + 10.0:
 			is_attacking      = false
@@ -157,7 +148,7 @@ func _execute_attack():
 	attack_timer      = ATTACK_RATE
 	is_attacking      = true
 	attack_anim_timer = 0.0
-	sprite.play("Attack") 
+	sprite.play("Idle") # The sprite just idles while the sword tweens do the work!
 	
 	var dir = sign(player.global_position.x - global_position.x)
 	if dir == 0: dir = 1 
@@ -219,8 +210,9 @@ func _move_toward_player(delta):
 		sword.position.x = abs(sword.position.x)
 		if is_instance_valid(shield):
 			shield.position.x = abs(shield.position.x)
-		
-	sprite.play("Walk") 
+			
+	# Always stay in the Idle animation while moving (the wobble takes care of the visual walk)
+	sprite.play("Idle") 
 
 func _flash(color: Color):
 	flash_color = color
