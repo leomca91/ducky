@@ -12,7 +12,8 @@ const ATTACK_WARN    = 0.4
 const SLIDE_FRICTION = 6.0
 const WOBBLE_SPEED   = 15.0 
 const WOBBLE_ANGLE   = 12.0 
-
+const MIN_SCALE      = 0.85
+const MAX_SCALE      = 1.0
 var health           = MAX_HEALTH
 var player           = null
 var attack_timer     = 0.0
@@ -136,7 +137,7 @@ func _physics_process(delta):
 		walk_timer = 0.0
 
 	var t  = (position.y - FLOOR_TOP) / (FLOOR_BOTTOM - FLOOR_TOP)
-	var sc = lerp(0.7, 1.0, t)
+	var sc = lerp(MIN_SCALE, MAX_SCALE, t)
 	scale  = Vector2(sc, sc)
 
 func _start_warning():

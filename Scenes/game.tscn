@@ -960,10 +960,7 @@ position = Vector2(111, 337)
 position = Vector2(648, 341)
 
 [node name="Burgerenemie2" parent="Enemies" instance=ExtResource("4_3dryh")]
-position = Vector2(682, 401)
-
-[node name="Burgerenemie3" parent="Enemies" instance=ExtResource("4_3dryh")]
-position = Vector2(761, 324)
+position = Vector2(840, 357)
 
 [node name="Camera2D" type="Camera2D" parent="."]
 script = ExtResource("5_wowpa")

@@ -1,5 +1,4 @@
 res://Scenes/game.tscn
-res://carrot_enemy.gd
 res://Scenes/level_2.tscn
 res://Scenes/carrot_enemy.tscn
 res://Scenes/player.tscn
@@ -16,7 +15,8 @@ res://Scenes/title.tscn
 res://Scenes/death_screen.tscn
 res://Scenes/pause_menu.tscn
 res://Scenes/win_screen_boss.tscn
+res://GD's/burgerenemie.gd
+res://carrot_enemy.gd
+res://GD's/character_body_2d.gd
+res://GD's/crab_enemy.gd
 res://GD's/frogger_boss.gd
-res://GD's/pause_menu.gd
-res://GD's/death_screen.gd
-res://GD's/win_screen_boss.gd

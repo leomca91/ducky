@@ -15,6 +15,8 @@ const SPEED_BOOST        = 1.15
 const DEPTH_SPEED        = 50.0
 const SPIT_SCENE         = "res://Scenes/frog_spit.tscn"
 const HEAL_FAILSAFE_TIME = 2.0
+const MIN_SCALE      = 0.85
+const MAX_SCALE      = 1.0
 const WEIGHT             = 9.0
 const SLIDE_FRICTION     = 8.0
 
@@ -184,7 +186,7 @@ func _physics_process(delta):
 	position.y = clamp(position.y, FLOOR_TOP, FLOOR_BOTTOM)
 
 	var t  = (position.y - FLOOR_TOP) / (FLOOR_BOTTOM - FLOOR_TOP)
-	var sc = lerp(0.8, 1.2, t)
+	var sc = lerp(MIN_SCALE, MAX_SCALE, t)
 	scale  = Vector2(sc, sc)
 
 func _move_toward_player(depth_diff: float):

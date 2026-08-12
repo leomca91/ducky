@@ -13,6 +13,12 @@ const FLOOR_TOP          = 300.0
 const FLOOR_BOTTOM       = 415.0
 const SPAM_HOLD_TIME     = 0.4
 const CROUCH_SPEED_MULT  = 0.3
+
+# --- SCALE VARIABLES ---
+const MIN_SCALE          = 0.85 # Change this closer to 1.0 to shrink less! (Was 0.7)
+const MAX_SCALE          = 1.0
+# -----------------------
+
 const ROLL_SPEED         = 350.0
 const ROLL_DEPTH_SPEED   = 200.0
 const ROLL_DURATION      = 0.35
@@ -112,9 +118,7 @@ func _ready():
 			cooldown_icon.scale = Vector2(2, 2)
 			cooldown_icon.frame = COOLDOWN_FRAMES
 
-# NEW: The function the boss calls to shake the screen
 func apply_screen_shake(intensity: float, duration: float):
-	# This automatically grabs whatever camera is currently active in your scene!
 	var cam = get_viewport().get_camera_2d()
 	if cam and cam.has_method("apply_screen_shake"):
 		cam.apply_screen_shake(intensity, duration)
@@ -400,13 +404,11 @@ func _physics_process(delta):
 
 	sprite.position.y = visual_offset
 
+	# THIS IS THE PART THAT CONTROLS THE SCALING!
 	var t  = (position.y - FLOOR_TOP) / (FLOOR_BOTTOM - FLOOR_TOP)
-	var sc = lerp(0.7, 1.0, t)
+	var sc = lerp(MIN_SCALE, MAX_SCALE, t)
 	scale  = Vector2(sc, sc)
 
-	_update_animation()
-
-	# NEW: Process the camera shake offset
 	if shake_timer > 0.0:
 		shake_timer -= delta
 		if camera:
@@ -414,6 +416,9 @@ func _physics_process(delta):
 	else:
 		if camera:
 			camera.offset = Vector2.ZERO
+	
+	# ---> HERE IS THE FIX: Call the animation function at the end of the physics loop <---
+	_update_animation()
 
 
 func _check_platforms(new_y: float) -> bool:
@@ -459,7 +464,6 @@ func _resolve_hit_with_grace(knockback_dir: float):
 	is_parrying      = false
 	is_rolling       = false
 	
-	# Add a big screen shake when the player gets hit!
 	apply_screen_shake(8.0, 0.25)
 
 	var actual_damage = BASE_DAMAGE_TAKEN
