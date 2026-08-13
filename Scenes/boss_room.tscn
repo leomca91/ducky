@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://deum7f2rksw2u" path="res://Scenes/pause_menu.tscn" id="9_ro8b5"]
 [ext_resource type="PackedScene" uid="uid://dpnjbu7lweijv" path="res://Scenes/win_screen_boss.tscn" id="10_ro8b5"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_chy0o"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ro8b5"]
 texture = ExtResource("1_q04ek")
 0:0/0 = 0
 1:0/0 = 0
@@ -34,7 +34,7 @@ texture = ExtResource("1_q04ek")
 2:4/0 = 0
 3:4/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_m2ex5"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mx74l"]
 texture = ExtResource("2_l7on7")
 0:0/0 = 0
 1:0/0 = 0
@@ -935,8 +935,8 @@ texture = ExtResource("2_l7on7")
 35:35/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_l6v35"]
-sources/1 = SubResource("TileSetAtlasSource_chy0o")
-sources/2 = SubResource("TileSetAtlasSource_m2ex5")
+sources/1 = SubResource("TileSetAtlasSource_ro8b5")
+sources/2 = SubResource("TileSetAtlasSource_mx74l")
 
 [node name="BossRoom" type="Node2D"]
 

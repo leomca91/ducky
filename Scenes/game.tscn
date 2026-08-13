@@ -976,6 +976,7 @@ tile_set = SubResource("TileSet_1l0tm")
 
 [node name="TriggerZone" type="Area2D" parent="."]
 script = ExtResource("9_h4fw4")
+next_scene_path = "res://Scenes/boss_room.tscn"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerZone"]
 position = Vector2(976, 312)

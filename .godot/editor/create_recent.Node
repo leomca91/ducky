@@ -1,5 +1,5 @@
-VisibleOnScreenNotifier2D
 AnimatedSprite2D
+VisibleOnScreenNotifier2D
 Node
 CollisionShape2D
 AudioStreamPlayer2D
