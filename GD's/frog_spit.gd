@@ -27,7 +27,18 @@ func _physics_process(delta):
 func _on_body_entered(body):
 	if has_hit:
 		return
+		
 	if body.is_in_group("player"):
-		has_hit = true
-		body.take_damage(direction)
-		queue_free()
+		# Pseudo-3D checks: Are they on the ground, and are they on the same depth plane?
+		var is_on_ground = true
+		if "visual_offset" in body:
+			is_on_ground = body.visual_offset > -20.0
+			
+		var on_same_plane = abs(global_position.y - body.global_position.y) < 30.0
+		
+		# Only hit the player if they are on the ground AND on the same Y depth
+		if is_on_ground and on_same_plane:
+			has_hit = true
+			if body.has_method("take_damage"):
+				body.take_damage(direction)
+			queue_free()

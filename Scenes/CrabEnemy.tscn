@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://cepgwov22ush3"]
+[gd_scene format=3 uid="uid://cepgwov22ush3"]
 
 [ext_resource type="Script" uid="uid://dufqs8eaaayne" path="res://GD's/crab_enemy.gd" id="1_3asvk"]
 [ext_resource type="Texture2D" uid="uid://cl8scf7rb12bu" path="res://Sprites/Crab/attack/crab_attack.png" id="1_4oagd"]
@@ -58,7 +58,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6owdx")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Attack",
 "speed": 10.0
 }, {
@@ -75,24 +75,32 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8sgxf")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Idle",
 "speed": 10.0
 }]
 
-[node name="CrabEnemy" type="Node2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+
+[node name="CrabEnemy" type="CharacterBody2D" unique_id=370721784]
+collision_layer = 2
+collision_mask = 5
+motion_mode = 1
 script = ExtResource("1_3asvk")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1862975028]
 sprite_frames = SubResource("SpriteFrames_43px4")
 animation = &"Attack"
 frame = 3
 frame_progress = 0.974427
 
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=524716716]
 
-[node name="ProjectileSpawner" type="Node2D" parent="."]
+[node name="ProjectileSpawner" type="Node2D" parent="." unique_id=1027361424]
 
-[node name="SndLazer" type="AudioStreamPlayer2D" parent="."]
+[node name="SndLazer" type="AudioStreamPlayer2D" parent="." unique_id=774851217]
 
-[node name="SndDie" type="AudioStreamPlayer2D" parent="."]
+[node name="SndDie" type="AudioStreamPlayer2D" parent="." unique_id=1379319398]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=707733180]
+shape = SubResource("RectangleShape2D_g4v7s")

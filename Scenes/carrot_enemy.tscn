@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://d31s1npxe4js"]
+[gd_scene format=3 uid="uid://d31s1npxe4js"]
 
 [ext_resource type="Script" uid="uid://dga052opoyad6" path="res://carrot_enemy.gd" id="1_7r1e1"]
 [ext_resource type="Texture2D" uid="uid://o32momat2038" path="res://Sprites/CarrotEnemy/CARRIT (1).png" id="2_450h0"]
@@ -43,29 +43,38 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tpng1")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Idle",
 "speed": 5.0
 }]
 
-[node name="CarrotEnemy" type="Node2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(20, 11)
+
+[node name="CarrotEnemy" type="CharacterBody2D" unique_id=1411580975]
+collision_layer = 2
+collision_mask = 5
 script = ExtResource("1_7r1e1")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1981219170]
 sprite_frames = SubResource("SpriteFrames_6ylu0")
 animation = &"Idle"
 frame = 4
 frame_progress = 0.370485
 
-[node name="CarritSword" type="Sprite2D" parent="."]
+[node name="CarritSword" type="Sprite2D" parent="." unique_id=1437000222]
 position = Vector2(-7, -2)
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("3_alqte")
 
-[node name="Sheild" type="Sprite2D" parent="."]
+[node name="Sheild" type="Sprite2D" parent="." unique_id=1701713325]
 position = Vector2(6, 2)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_j05y1")
 
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=2022295759]
 position = Vector2(1, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1212380493]
+position = Vector2(1, -4.5)
+shape = SubResource("RectangleShape2D_g4v7s")

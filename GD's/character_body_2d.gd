@@ -15,7 +15,7 @@ const SPAM_HOLD_TIME     = 0.4
 const CROUCH_SPEED_MULT  = 0.3
 
 # --- SCALE VARIABLES ---
-const MIN_SCALE          = 0.85 # Change this closer to 1.0 to shrink less! (Was 0.7)
+const MIN_SCALE          = 0.85 
 const MAX_SCALE          = 1.0
 # -----------------------
 
@@ -84,7 +84,7 @@ var q_used               = false
 var e_used               = false
 var r_used               = false
 
-# NEW: Camera Shake Variables
+# Camera Shake Variables
 var camera: Camera2D     = null
 var shake_intensity      = 0.0
 var shake_timer          = 0.0
@@ -105,7 +105,6 @@ func _ready():
 	snd_parry.stream = preload("res://Sounds/Fantacy sounds/WAV Files/SFX/Attacks/Sword Attacks Hits and Blocks/BetterParry.wav")
 	snd_roll.stream  = preload("res://Sounds/Woosh.wav")
 
-	# NEW: Safely grab the camera if it exists
 	camera = get_node_or_null("Camera2D")
 
 	await get_tree().process_frame
@@ -327,6 +326,7 @@ func _physics_process(delta):
 				flap_count     = 0
 				has_inhaled    = false
 				sprite.play("Land")
+				set_collision_mask_value(2, true) # <--- NEW: Re-enable collisions when landing from a jump-roll
 		else:
 			if roll_dir_y != 0:
 				position.y += roll_dir_y * ROLL_DEPTH_SPEED * delta
@@ -370,6 +370,7 @@ func _physics_process(delta):
 			current_attack  = ""
 			is_parrying     = false 
 			sprite.play("Jump")
+			set_collision_mask_value(2, false) # <--- NEW: Disable enemy collisions when taking off!
 		elif flap_count < MAX_FLAPS:
 			flap_count     += 1
 			jump_y          = FLAP_VEL
@@ -401,6 +402,7 @@ func _physics_process(delta):
 			flap_count     = 0
 			has_inhaled    = false
 			sprite.play("Land")
+			set_collision_mask_value(2, true) # <--- NEW: Re-enable collisions when hitting the ground
 
 	sprite.position.y = visual_offset
 
@@ -417,9 +419,7 @@ func _physics_process(delta):
 		if camera:
 			camera.offset = Vector2.ZERO
 	
-	# ---> HERE IS THE FIX: Call the animation function at the end of the physics loop <---
 	_update_animation()
-
 
 func _check_platforms(new_y: float) -> bool:
 	var platforms = get_tree().get_nodes_in_group("platforms")

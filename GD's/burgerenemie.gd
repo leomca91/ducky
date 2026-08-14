@@ -1,4 +1,4 @@
-extends Node2D
+extends CharacterBody2D
 
 const SPEED          = 60.0
 const DEPTH_SPEED    = 40.0

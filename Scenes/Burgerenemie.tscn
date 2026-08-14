@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://df0qbngwc7ym1"]
+[gd_scene format=3 uid="uid://df0qbngwc7ym1"]
 
 [ext_resource type="Script" uid="uid://83u8cydryiqx" path="res://GD's/burgerenemie.gd" id="1_4f4ok"]
 [ext_resource type="Texture2D" uid="uid://bxo4u0eh6vjxu" path="res://Sprites/Effects/burger_spritesheet.png" id="1_bow4m"]
@@ -82,7 +82,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dxomr")
 }],
-"loop": false,
+"loop": 0,
 "name": &"attack",
 "speed": 15.0
 }, {
@@ -105,7 +105,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mguym")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 15.0
 }, {
@@ -128,18 +128,26 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mawpf")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk",
 "speed": 15.0
 }]
 
-[node name="Burgerenemie" type="Node2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+
+[node name="Burgerenemie" type="CharacterBody2D" unique_id=1597645523]
+collision_layer = 2
+collision_mask = 4
+motion_mode = 1
 script = ExtResource("1_4f4ok")
 
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1412907334]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=254374251]
 sprite_frames = SubResource("SpriteFrames_6bd67")
 animation = &"idle"
 
-[node name="SndStomp" type="AudioStreamPlayer2D" parent="."]
+[node name="SndStomp" type="AudioStreamPlayer2D" parent="." unique_id=1696463201]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=845661612]
+shape = SubResource("RectangleShape2D_g4v7s")
