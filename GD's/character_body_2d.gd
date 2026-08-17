@@ -326,7 +326,7 @@ func _physics_process(delta):
 				flap_count     = 0
 				has_inhaled    = false
 				sprite.play("Land")
-				set_collision_mask_value(2, true) # <--- NEW: Re-enable collisions when landing from a jump-roll
+				set_collision_mask_value(2, true) 
 		else:
 			if roll_dir_y != 0:
 				position.y += roll_dir_y * ROLL_DEPTH_SPEED * delta
@@ -343,7 +343,8 @@ func _physics_process(delta):
 		if dir_x != 0:
 			sprite.flip_h = dir_x < 0
 
-		if not is_jumping and not is_crouching:
+		# --- YOU CAN NOW MOVE IN DEPTH WHILE FLYING ---
+		if not is_crouching:
 			var dir_y = Input.get_axis("move_up", "move_down")
 			var new_y = position.y + dir_y * DEPTH_SPEED * delta
 			new_y     = clamp(new_y, FLOOR_TOP, FLOOR_BOTTOM)
@@ -351,6 +352,7 @@ func _physics_process(delta):
 				pass
 			else:
 				position.y = new_y
+		# ----------------------------------------------
 
 	velocity.y = 0
 	move_and_slide()
@@ -370,7 +372,7 @@ func _physics_process(delta):
 			current_attack  = ""
 			is_parrying     = false 
 			sprite.play("Jump")
-			set_collision_mask_value(2, false) # <--- NEW: Disable enemy collisions when taking off!
+			set_collision_mask_value(2, false) 
 		elif flap_count < MAX_FLAPS:
 			flap_count     += 1
 			jump_y          = FLAP_VEL
@@ -402,11 +404,10 @@ func _physics_process(delta):
 			flap_count     = 0
 			has_inhaled    = false
 			sprite.play("Land")
-			set_collision_mask_value(2, true) # <--- NEW: Re-enable collisions when hitting the ground
+			set_collision_mask_value(2, true) 
 
 	sprite.position.y = visual_offset
 
-	# THIS IS THE PART THAT CONTROLS THE SCALING!
 	var t  = (position.y - FLOOR_TOP) / (FLOOR_BOTTOM - FLOOR_TOP)
 	var sc = lerp(MIN_SCALE, MAX_SCALE, t)
 	scale  = Vector2(sc, sc)
