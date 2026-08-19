@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dsae3ukl76xob"]
+[gd_scene load_steps=87 format=3 uid="uid://dsae3ukl76xob"]
 
 [ext_resource type="Script" uid="uid://dw0albqe6x2dm" path="res://GD's/character_body_2d.gd" id="1_onrkg"]
 [ext_resource type="Texture2D" uid="uid://dul0s1u5g7afj" path="res://Sprites/Ducky Spritesheet V1/fall.png" id="2_b26j0"]
@@ -288,7 +288,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_xwi16")
 }],
-"loop": 0,
+"loop": false,
 "name": &"Crouched",
 "speed": 5.0
 }, {
@@ -305,7 +305,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_r7t2e")
 }],
-"loop": 1,
+"loop": true,
 "name": &"Crouchwalk",
 "speed": 5.0
 }, {
@@ -313,7 +313,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ax3m3")
 }],
-"loop": 0,
+"loop": false,
 "name": &"Death",
 "speed": 5.0
 }, {
@@ -321,7 +321,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_efrwb")
 }],
-"loop": 1,
+"loop": true,
 "name": &"Falling",
 "speed": 5.0
 }, {
@@ -332,7 +332,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8eeqe")
 }],
-"loop": 1,
+"loop": true,
 "name": &"Flapping",
 "speed": 5.0
 }, {
@@ -352,7 +352,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_olqyp")
 }],
-"loop": 0,
+"loop": false,
 "name": &"Fsmash",
 "speed": 10.0
 }, {
@@ -372,7 +372,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0gysh")
 }],
-"loop": 0,
+"loop": false,
 "name": &"Ftilt",
 "speed": 10.0
 }, {
@@ -386,7 +386,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nmr2m")
 }],
-"loop": 0,
+"loop": false,
 "name": &"Hurt",
 "speed": 8.0
 }, {
@@ -403,7 +403,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_n7ghd")
 }],
-"loop": 1,
+"loop": true,
 "name": &"Idle",
 "speed": 15.0
 }, {
@@ -426,7 +426,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vq3lt")
 }],
-"loop": 0,
+"loop": false,
 "name": &"Inhale",
 "speed": 15.0
 }, {
@@ -443,7 +443,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_634y6")
 }],
-"loop": 0,
+"loop": false,
 "name": &"Jump",
 "speed": 10.0
 }, {
@@ -454,7 +454,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_331ug")
 }],
-"loop": 0,
+"loop": false,
 "name": &"Land",
 "speed": 10.0
 }, {
@@ -471,7 +471,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2hs0m")
 }],
-"loop": 1,
+"loop": true,
 "name": &"Moving",
 "speed": 14.0
 }, {
@@ -479,7 +479,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_pukcj")
 }],
-"loop": 0,
+"loop": false,
 "name": &"Parry",
 "speed": 5.0
 }, {
@@ -502,7 +502,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_op7ga")
 }],
-"loop": 0,
+"loop": false,
 "name": &"RightHook",
 "speed": 20.0
 }, {
@@ -522,7 +522,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_xuaoq")
 }],
-"loop": 0,
+"loop": false,
 "name": &"Roll1",
 "speed": 10.0
 }, {
@@ -545,7 +545,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qtqh7")
 }],
-"loop": 1,
+"loop": true,
 "name": &"SpamAttack",
 "speed": 30.0
 }, {
@@ -568,30 +568,30 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_11gg7")
 }],
-"loop": 0,
+"loop": false,
 "name": &"Usmash",
 "speed": 10.0
 }]
 
-[node name="Player" type="CharacterBody2D" unique_id=960635148 groups=["player"]]
+[node name="Player" type="CharacterBody2D" groups=["player"]]
 motion_mode = 1
 script = ExtResource("1_onrkg")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2011460068]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-1, -9)
 shape = SubResource("RectangleShape2D_7r1e1")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1567644006]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_pbfsw")
 animation = &"RightHook"
 frame = 4
 frame_progress = 0.403749
 
-[node name="SndHurt" type="AudioStreamPlayer2D" parent="." unique_id=1925809761]
+[node name="SndHurt" type="AudioStreamPlayer2D" parent="."]
 
-[node name="SndDie" type="AudioStreamPlayer2D" parent="." unique_id=803193270]
+[node name="SndDie" type="AudioStreamPlayer2D" parent="."]
 
-[node name="SndParry" type="AudioStreamPlayer2D" parent="." unique_id=911828615]
+[node name="SndParry" type="AudioStreamPlayer2D" parent="."]
 
-[node name="SndRoll" type="AudioStreamPlayer2D" parent="." unique_id=998015476]
+[node name="SndRoll" type="AudioStreamPlayer2D" parent="."]

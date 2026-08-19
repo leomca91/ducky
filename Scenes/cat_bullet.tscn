@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://bku0ecxnkpjp8"]
+
+[ext_resource type="Script" uid="uid://dhn1c6w7v4g0i" path="res://GD's/cat_bullet.gd" id="1_1l1ut"]
+[ext_resource type="Texture2D" uid="uid://io2frrucld8q" path="res://Sprites/Cat/cat_bullet.png" id="2_mf5ay"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_okhgh"]
+radius = 3.0
+height = 54.0
+
+[node name="cat_bullet" type="Area2D"]
+script = ExtResource("1_1l1ut")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_mf5ay")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_okhgh")
