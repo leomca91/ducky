@@ -937,6 +937,9 @@ texture = ExtResource("2_bkyvf")
 sources/1 = SubResource("TileSetAtlasSource_d5m35")
 sources/2 = SubResource("TileSetAtlasSource_ofexp")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uc6m4"]
+size = Vector2(3936, 20)
+
 [node name="boss_room_2" type="Node2D" unique_id=1823842156]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=961030360]
@@ -978,3 +981,16 @@ offset_left = 141.0
 offset_top = 2.0
 offset_right = 181.0
 offset_bottom = 25.0
+
+[node name="TopWall" type="StaticBody2D" parent="." unique_id=644282095 groups=["walls"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall" unique_id=228925652]
+position = Vector2(1968, 199)
+shape = SubResource("RectangleShape2D_uc6m4")
+
+[node name="BottomWall" type="StaticBody2D" parent="." unique_id=1855281787 groups=["walls"]]
+position = Vector2(0, 256)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall" unique_id=361060630]
+position = Vector2(1968, 182)
+shape = SubResource("RectangleShape2D_uc6m4")

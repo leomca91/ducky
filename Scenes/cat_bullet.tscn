@@ -3,12 +3,12 @@
 [ext_resource type="Script" uid="uid://dhn1c6w7v4g0i" path="res://GD's/cat_bullet.gd" id="1_1l1ut"]
 [ext_resource type="Texture2D" uid="uid://io2frrucld8q" path="res://Sprites/Cat/cat_bullet.png" id="2_mf5ay"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_okhgh"]
-radius = 4.0
-height = 54.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_0rmef"]
+radius = 5.0
 
 [node name="cat_bullet" type="Area2D" unique_id=145477776]
 script = ExtResource("1_1l1ut")
+bounce_steepness = 2.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1807105347]
 texture = ExtResource("2_mf5ay")
@@ -16,4 +16,4 @@ texture = ExtResource("2_mf5ay")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=730563816]
 position = Vector2(0, 1)
 rotation = 1.5708
-shape = SubResource("CapsuleShape2D_okhgh")
+shape = SubResource("CircleShape2D_0rmef")
