@@ -203,10 +203,28 @@ func _do_roll():
 
 	var dir_x  = Input.get_axis("move_left", "move_right")
 	var dir_y  = Input.get_axis("move_up", "move_down")
-	roll_dir_x = dir_x if dir_x != 0 else (1.0 if not sprite.flip_h else -1.0)
-	roll_dir_y = dir_y
+	
+	# --- STRICT STRAIGHT LINE ROLL LOGIC ---
+	if dir_x == 0 and dir_y != 0:
+		# Rolling purely up or down
+		roll_dir_x = 0.0
+		roll_dir_y = dir_y
+	elif dir_x != 0 and dir_y == 0:
+		# Rolling purely left or right
+		roll_dir_x = dir_x
+		roll_dir_y = 0.0
+	elif dir_x != 0 and dir_y != 0:
+		# If diagonal inputs are pressed, default to a horizontal roll to keep it straight
+		roll_dir_x = dir_x
+		roll_dir_y = 0.0
+	else:
+		# Neutral roll defaults to the direction the player is facing
+		roll_dir_x = 1.0 if not sprite.flip_h else -1.0
+		roll_dir_y = 0.0
+
 	if roll_dir_x != 0:
 		sprite.flip_h = roll_dir_x < 0
+		
 	sprite.play("Roll1")
 
 func _start_attack(attack_name: String):
@@ -326,7 +344,7 @@ func _physics_process(delta):
 				flap_count     = 0
 				has_inhaled    = false
 				sprite.play("Land")
-				set_collision_mask_value(2, true) # <--- NEW: Re-enable collisions when landing from a jump-roll
+				set_collision_mask_value(2, true) 
 		else:
 			if roll_dir_y != 0:
 				position.y += roll_dir_y * ROLL_DEPTH_SPEED * delta
@@ -343,7 +361,8 @@ func _physics_process(delta):
 		if dir_x != 0:
 			sprite.flip_h = dir_x < 0
 
-		if not is_jumping and not is_crouching:
+		# --- REMOVED: 'not is_jumping' check here allows 2.5D flight! ---
+		if not is_crouching:
 			var dir_y = Input.get_axis("move_up", "move_down")
 			var new_y = position.y + dir_y * DEPTH_SPEED * delta
 			new_y     = clamp(new_y, FLOOR_TOP, FLOOR_BOTTOM)
@@ -370,7 +389,7 @@ func _physics_process(delta):
 			current_attack  = ""
 			is_parrying     = false 
 			sprite.play("Jump")
-			set_collision_mask_value(2, false) # <--- NEW: Disable enemy collisions when taking off!
+			set_collision_mask_value(2, false) 
 		elif flap_count < MAX_FLAPS:
 			flap_count     += 1
 			jump_y          = FLAP_VEL
@@ -402,7 +421,7 @@ func _physics_process(delta):
 			flap_count     = 0
 			has_inhaled    = false
 			sprite.play("Land")
-			set_collision_mask_value(2, true) # <--- NEW: Re-enable collisions when hitting the ground
+			set_collision_mask_value(2, true) 
 
 	sprite.position.y = visual_offset
 

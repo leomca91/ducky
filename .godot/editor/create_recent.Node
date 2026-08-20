@@ -1,3 +1,4 @@
+Label
 Marker2D
 CollisionShape2D
 Sprite2D
@@ -9,6 +10,5 @@ AnimatedSprite2D
 VisibleOnScreenNotifier2D
 Node
 AudioStreamPlayer2D
-Label
 VisibleOnScreenEnabler2D
 Camera2D
