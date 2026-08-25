@@ -1,0 +1,69 @@
+[gd_scene load_steps=11 format=3 uid="uid://bisqba1gq6rcx"]
+
+[ext_resource type="Script" uid="uid://crqb7p3313qoc" path="res://GD's/grenade.gd" id="1_v44n1"]
+[ext_resource type="Texture2D" uid="uid://d342q0devo5sy" path="res://Sprites/Grenade.png" id="2_5rnft"]
+[ext_resource type="Texture2D" uid="uid://6itriotmlwp7" path="res://Sprites/Effects/Red Effect Bullet Impact Explosion 32x32.png" id="2_ft0g1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_20vs5"]
+atlas = ExtResource("2_ft0g1")
+region = Rect2(512, 384, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7bgu8"]
+atlas = ExtResource("2_ft0g1")
+region = Rect2(544, 384, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ix0u3"]
+atlas = ExtResource("2_ft0g1")
+region = Rect2(576, 384, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_544s8"]
+atlas = ExtResource("2_ft0g1")
+region = Rect2(608, 384, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wgxcn"]
+atlas = ExtResource("2_ft0g1")
+region = Rect2(480, 256, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bod2a"]
+atlas = ExtResource("2_5rnft")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v4ve5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_20vs5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7bgu8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ix0u3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_544s8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wgxcn")
+}],
+"loop": false,
+"name": &"explode",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bod2a")
+}],
+"loop": false,
+"name": &"throw",
+"speed": 5.0
+}]
+
+[node name="Grenade" type="Area2D"]
+script = ExtResource("1_v44n1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_v4ve5")
+animation = &"explode"
+frame = 4
+frame_progress = 1.0

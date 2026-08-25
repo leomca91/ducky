@@ -1,9 +1,11 @@
-[gd_scene format=3 uid="uid://dr3u20au5b3n0"]
+[gd_scene load_steps=146 format=3 uid="uid://dr3u20au5b3n0"]
 
 [ext_resource type="Texture2D" uid="uid://bidee1g3yao3q" path="res://Sprites/Cat/cat_grenade.png" id="1_8i3ck"]
 [ext_resource type="Script" uid="uid://cv5ljegqxom1l" path="res://GD's/cat_boss.gd" id="1_gb6o8"]
 [ext_resource type="Texture2D" uid="uid://pohugy1fcywc" path="res://Sprites/Cat/cat_hurt.png" id="1_xps0t"]
 [ext_resource type="PackedScene" uid="uid://bku0ecxnkpjp8" path="res://Scenes/cat_bullet.tscn" id="2_2r06h"]
+[ext_resource type="PackedScene" uid="uid://bisqba1gq6rcx" path="res://Scenes/grenade.tscn" id="2_8e27n"]
+[ext_resource type="Texture2D" uid="uid://busdfe2nimi0k" path="res://Sprites/Attention.png" id="2_aoecf"]
 [ext_resource type="Texture2D" uid="uid://bwm6a0mplmsc7" path="res://Sprites/Cat/cat_idle.png" id="2_fh4m6"]
 [ext_resource type="Texture2D" uid="uid://b4oqreesyh5v1" path="res://Sprites/Cat/cat_idle_noammo.png" id="3_3i6jh"]
 [ext_resource type="Texture2D" uid="uid://2wuyp5gcqwtt" path="res://Sprites/Cat/cat_move.png" id="4_6r278"]
@@ -583,7 +585,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3psx3")
 }],
-"loop": 0,
+"loop": false,
 "name": &"cat_grenade",
 "speed": 10.0
 }, {
@@ -600,7 +602,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8e27n")
 }],
-"loop": 0,
+"loop": false,
 "name": &"cat_hurt",
 "speed": 10.0
 }, {
@@ -620,7 +622,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0ne70")
 }],
-"loop": 1,
+"loop": true,
 "name": &"cat_idle",
 "speed": 10.0
 }, {
@@ -640,7 +642,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_s083t")
 }],
-"loop": 1,
+"loop": true,
 "name": &"cat_idle_noammo",
 "speed": 5.0
 }, {
@@ -675,7 +677,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4m1lj")
 }],
-"loop": 0,
+"loop": false,
 "name": &"cat_melee",
 "speed": 10.0
 }, {
@@ -704,7 +706,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nt6ax")
 }],
-"loop": 1,
+"loop": true,
 "name": &"cat_move",
 "speed": 10.0
 }, {
@@ -793,7 +795,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ofqwu")
 }],
-"loop": 0,
+"loop": false,
 "name": &"cat_outofammo",
 "speed": 10.0
 }, {
@@ -921,7 +923,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7y8gt")
 }],
-"loop": 0,
+"loop": false,
 "name": &"cat_reload",
 "speed": 10.0
 }, {
@@ -965,7 +967,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tir1c")
 }],
-"loop": 1,
+"loop": true,
 "name": &"cat_shooting",
 "speed": 10.0
 }]
@@ -973,25 +975,26 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(61, 72)
 
-[node name="cat_boss" type="CharacterBody2D" unique_id=1238078133]
+[node name="cat_boss" type="CharacterBody2D"]
 position = Vector2(4, -63)
 collision_layer = 2
 collision_mask = 4
 motion_mode = 1
 script = ExtResource("1_gb6o8")
+grenade_scene = ExtResource("2_8e27n")
+attention_icon = ExtResource("2_aoecf")
 bullet_scene = ExtResource("2_2r06h")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1737023632]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_g68gh")
-animation = &"cat_outofammo"
-frame = 16
+animation = &"cat_grenade"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1994364863]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-2, 27)
 shape = SubResource("RectangleShape2D_g4v7s")
 
-[node name="FirePoint" type="Marker2D" parent="." unique_id=934560129]
-position = Vector2(48, 48)
+[node name="FirePoint" type="Marker2D" parent="."]
+position = Vector2(37, 50)
 
-[node name="FeetPoint" type="Marker2D" parent="." unique_id=1358804190]
+[node name="FeetPoint" type="Marker2D" parent="."]
 position = Vector2(-3, 63)

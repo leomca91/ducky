@@ -71,6 +71,9 @@ var is_parrying          = false
 var parry_timer          = 0.0
 var parry_used           = false
 
+# --- NEW: KNOCKBACK VARIABLE ---
+var knockback_vel        = Vector2.ZERO
+
 var shared_cooldown_timer = 0.0
 var current_max_cooldown  = 1.5 
 
@@ -206,19 +209,15 @@ func _do_roll():
 	
 	# --- STRICT STRAIGHT LINE ROLL LOGIC ---
 	if dir_x == 0 and dir_y != 0:
-		# Rolling purely up or down
 		roll_dir_x = 0.0
 		roll_dir_y = dir_y
 	elif dir_x != 0 and dir_y == 0:
-		# Rolling purely left or right
 		roll_dir_x = dir_x
 		roll_dir_y = 0.0
 	elif dir_x != 0 and dir_y != 0:
-		# If diagonal inputs are pressed, default to a horizontal roll to keep it straight
 		roll_dir_x = dir_x
 		roll_dir_y = 0.0
 	else:
-		# Neutral roll defaults to the direction the player is facing
 		roll_dir_x = 1.0 if not sprite.flip_h else -1.0
 		roll_dir_y = 0.0
 
@@ -278,6 +277,12 @@ func _physics_process(delta):
 	else:
 		sprite.modulate.a = 1.0
 		is_hurt = false 
+
+	# --- NEW: DECAY KNOCKBACK ---
+	if knockback_vel.x != 0:
+		knockback_vel.x = lerp(knockback_vel.x, 0.0, 5.0 * delta)
+		if abs(knockback_vel.x) < 10.0:
+			knockback_vel.x = 0.0
 
 	if jab_cooldown_timer > 0.0 and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		jab_cooldown_timer -= delta
@@ -356,12 +361,13 @@ func _physics_process(delta):
 	else:
 		var dir_x  = Input.get_axis("move_left", "move_right")
 		var spd    = SPEED * CROUCH_SPEED_MULT if is_crouching else SPEED * attack_mult
-		velocity.x = dir_x * spd
+		
+		# --- UPDATED: APPLY KNOCKBACK TO HORIZONTAL MOVEMENT ---
+		velocity.x = (dir_x * spd) + knockback_vel.x
 
 		if dir_x != 0:
 			sprite.flip_h = dir_x < 0
 
-		# --- REMOVED: 'not is_jumping' check here allows 2.5D flight! ---
 		if not is_crouching:
 			var dir_y = Input.get_axis("move_up", "move_down")
 			var new_y = position.y + dir_y * DEPTH_SPEED * delta
@@ -425,7 +431,6 @@ func _physics_process(delta):
 
 	sprite.position.y = visual_offset
 
-	# THIS IS THE PART THAT CONTROLS THE SCALING!
 	var t  = (position.y - FLOOR_TOP) / (FLOOR_BOTTOM - FLOOR_TOP)
 	var sc = lerp(MIN_SCALE, MAX_SCALE, t)
 	scale  = Vector2(sc, sc)
@@ -565,3 +570,21 @@ func _update_animation():
 			sprite.flip_h = dir_x < 0
 	else:
 		sprite.play("Idle")
+
+# --- NEW: APPLY KNOCKBACK FUNCTION ---
+func apply_knockback(force: Vector2):
+	if is_dead:
+		return
+		
+	# Store horizontal push momentum
+	knockback_vel.x = force.x
+	
+	# Force the player into an airborne state so the Y force actually launches them!
+	is_jumping = true
+	is_rolling = false
+	current_attack = ""
+	is_holding_jump = false
+	flap_count = MAX_FLAPS # Prevents the player from flying immediately out of a hit
+	
+	# Because of the 2.5D setup, the Y-axis launch from the boss is handled by jump_y
+	jump_y = force.y
