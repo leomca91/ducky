@@ -14,24 +14,25 @@ const WOBBLE_SPEED   = 15.0
 const WOBBLE_ANGLE   = 12.0 
 const MIN_SCALE      = 0.85
 const MAX_SCALE      = 1.0
-var health           = MAX_HEALTH
-var player           = null
-var attack_timer     = 0.0
-var is_dead          = false
-var is_attacking     = false
-var is_warning       = false
-var is_active        = false
-var warn_timer       = 0.0
+
+var health            = MAX_HEALTH
+var player            = null
+var attack_timer      = 0.0
+var is_dead           = false
+var is_attacking      = false
+var is_warning        = false
+var is_active         = false
+var warn_timer        = 0.0
 var attack_anim_timer = 0.0
-var flash_timer      = 0.0
-var flash_color      = Color(1, 1, 1, 1)
-var is_flashing      = false
-var slide_velocity   = 0.0
-var walk_timer       = 0.0 
+var flash_timer       = 0.0
+var flash_color       = Color(1, 1, 1, 1)
+var is_flashing       = false
+var slide_velocity    = 0.0
+var walk_timer        = 0.0 
 
 # SHIELD MECHANICS
-var has_shield       = true
-var shield_health    = 3
+var has_shield        = true
+var shield_health     = 3
 
 @onready var sprite   = $AnimatedSprite2D
 @onready var sword    = $CarritSword
@@ -186,7 +187,8 @@ func _check_hit(dir: float):
 	
 	if hdist <= ATTACK_RANGE + 6.0 and on_same_plane:
 		if player.has_method("take_damage"):
-			player.take_damage(dir)
+			# FIXED: Pass ATTACK_DAMAGE first, then the direction!
+			player.take_damage(ATTACK_DAMAGE, dir)
 
 func _move_toward_player(delta):
 	if is_attacking:

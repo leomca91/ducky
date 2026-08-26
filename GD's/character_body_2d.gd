@@ -457,7 +457,7 @@ func _check_platforms(new_y: float) -> bool:
 			return true
 	return false
 
-func take_damage(knockback_dir: float = 0.0):
+func take_damage(amount: int = BASE_DAMAGE_TAKEN, knockback_dir: float = 0.0):
 	if is_dead:
 		return
 	if invincible_timer > 0.0:
@@ -467,9 +467,9 @@ func take_damage(knockback_dir: float = 0.0):
 		_successful_parry()
 		return
 
-	_resolve_hit_with_grace(knockback_dir)
+	_resolve_hit_with_grace(amount, knockback_dir)
 
-func _resolve_hit_with_grace(knockback_dir: float):
+func _resolve_hit_with_grace(amount: int, knockback_dir: float):
 	await get_tree().create_timer(HIT_REACTION_DELAY).timeout
 
 	if is_dead:
@@ -490,7 +490,9 @@ func _resolve_hit_with_grace(knockback_dir: float):
 	
 	apply_screen_shake(8.0, 0.25)
 
-	var actual_damage = BASE_DAMAGE_TAKEN
+	# NEW: Use the damage amount passed into the function!
+	var actual_damage = amount
+	
 	if is_jumping:
 		actual_damage = int(actual_damage * 0.6)
 

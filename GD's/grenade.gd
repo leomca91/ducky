@@ -42,7 +42,10 @@ func explode():
 	var player = get_tree().get_first_node_in_group("player")
 	if player and global_position.distance_to(player.global_position) <= explosion_radius:
 		if player.has_method("take_damage"):
-			player.take_damage(damage)
+			# FIXED: Pass damage AND the direction from the explosion to the player!
+			var hit_dir = sign(player.global_position.x - global_position.x)
+			if hit_dir == 0: hit_dir = 1.0 # Failsafe if they are exactly on top of each other
+			player.take_damage(damage, hit_dir)
 			
 		if player.has_method("apply_knockback"):
 			var kb_dir = (player.global_position - global_position).normalized()

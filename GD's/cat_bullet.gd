@@ -124,5 +124,6 @@ func _on_player_hitbox_body_entered(body):
 		if is_on_ground and on_same_plane:
 			has_hit = true
 			if body.has_method("take_damage"):
-				body.take_damage() 
+				# FIXED: Passing both damage amount and direction!
+				body.take_damage(damage, sign(direction.x)) 
 			queue_free()

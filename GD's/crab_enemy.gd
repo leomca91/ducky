@@ -154,7 +154,6 @@ func _execute_attack():
 	is_attacking      = true
 	attack_anim_timer = 0.0
 	sprite.play("Attack")
-	# removed snd_lazer.play() from here
 	await get_tree().create_timer(0.2).timeout
 	if is_dead:
 		return
@@ -169,7 +168,7 @@ func _spawn_projectile():
 	get_parent().add_child(proj)
 	var dir = sign(player.global_position.x - global_position.x)
 	proj.launch(dir, global_position)
-	snd_lazer.play()    # plays exactly when projectile fires
+	snd_lazer.play()
 
 func _flash(color: Color):
 	flash_color = color

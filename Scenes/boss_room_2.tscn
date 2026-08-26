@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=4 uid="uid://b7avmqkvkheyt"]
+[gd_scene load_steps=16 format=4 uid="uid://b7avmqkvkheyt"]
 
 [ext_resource type="Texture2D" uid="uid://7cocck5dl76i" path="res://Sprites/Tilemaps/azul_tiles.png" id="1_0ybxy"]
 [ext_resource type="Texture2D" uid="uid://chbkth5cqm4fe" path="res://Sprites/Tilemaps/kitchen_v1.png" id="2_bkyvf"]
@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://deum7f2rksw2u" path="res://Scenes/pause_menu.tscn" id="7_tymuk"]
 [ext_resource type="Script" uid="uid://cqb5ofn04rpa2" path="res://GD's/boss_ui.gd" id="8_0rmef"]
 [ext_resource type="PackedScene" uid="uid://dr3u20au5b3n0" path="res://Scenes/cat_boss.tscn" id="9_ca7rs"]
+[ext_resource type="PackedScene" uid="uid://dpnjbu7lweijv" path="res://Scenes/win_screen_boss.tscn" id="10_ca7rs"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_d5m35"]
 texture = ExtResource("1_0ybxy")
@@ -1008,3 +1009,5 @@ position = Vector2(343, 172)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
 position = Vector2(-41, 145)
 shape = SubResource("RectangleShape2D_0rmef")
+
+[node name="WinScreenBoss" parent="." instance=ExtResource("10_ca7rs")]

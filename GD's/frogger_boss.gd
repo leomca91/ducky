@@ -5,9 +5,10 @@ const FLOOR_BOTTOM       = 450.0
 const BASE_SPEED         = 112.0
 const ATTACK_RATE        = 2.0
 const TONGUE_RANGE       = 80.0
+const TONGUE_DAMAGE      = 15 # Added damage amount!
 const SPIT_RANGE         = 250.0
 const SPIT_MIN_RANGE     = 90.0
-const MAX_HEALTH         = 300
+const MAX_HEALTH         = 30
 const HEAL_THRESHOLD_1   = 0.33
 const HEAL_THRESHOLD_2   = 0.20
 const HEAL_THRESHOLD_3   = 0.10
@@ -19,7 +20,6 @@ const MIN_SCALE      = 0.85
 const MAX_SCALE      = 1.0
 const WEIGHT             = 9.0
 const SLIDE_FRICTION     = 8.0
-
 const ATTACK_WARN        = 0.25 
 
 var health               = MAX_HEALTH
@@ -269,7 +269,8 @@ func _tongue_damage():
 	var ddist = abs(position.y - player.position.y)
 	if hdist <= TONGUE_RANGE + 10.0 and ddist < 40.0:
 		var dir = sign(player.global_position.x - global_position.x)
-		player.take_damage(dir)
+		# FIXED: Pass TONGUE_DAMAGE first, then the direction!
+		player.take_damage(TONGUE_DAMAGE, dir)
 
 func _do_spit():
 	is_attacking      = true
@@ -348,8 +349,6 @@ func _clear_flash():
 	(sprite.material as ShaderMaterial).set_shader_parameter(
 		"flash_color", Color(1, 1, 1, 0)
 	)
-
-# --- THE FIX STARTS HERE ---
 
 func _fade_to_black():
 	var canvas = CanvasLayer.new()

@@ -17,12 +17,12 @@ func _ready():
 	var screen_w = get_viewport().get_visible_rect().size.x
 	var start_x  = (screen_w - BAR_WIDTH) * 0.5
 
-	name_label                       = Label.new()
-	name_label.text                  = "FROGGER"
+	name_label                   = Label.new()
+	name_label.text              = "FROGGER"
 	name_label.add_theme_font_size_override("font_size", 20)
 	name_label.add_theme_color_override("font_color", Color(0.2, 0.9, 0.2, 1))
-	name_label.position              = Vector2(start_x, BAR_Y - 24)
-	name_label.size                  = Vector2(BAR_WIDTH, 24)
+	name_label.position          = Vector2(start_x, BAR_Y - 24)
+	name_label.size              = Vector2(BAR_WIDTH, 24)
 	name_label.horizontal_alignment  = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(name_label)
 

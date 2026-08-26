@@ -12,6 +12,7 @@ const ATTACK_WARN    = 0.4
 const SLIDE_FRICTION = 6.0
 const MIN_SCALE      = 0.85
 const MAX_SCALE      = 1.0
+
 var health            = MAX_HEALTH
 var player            = null
 var attack_timer      = 0.0
@@ -149,7 +150,8 @@ func _execute_attack():
 	snd_stomp.play()
 	if player and player.has_method("take_damage") and on_same_plane:
 		var dir = sign(player.global_position.x - global_position.x)
-		player.take_damage(dir)
+		# FIXED: Pass ATTACK_DAMAGE first, then the direction!
+		player.take_damage(ATTACK_DAMAGE, dir)
 
 func _move_toward_player(delta):
 	if is_attacking:

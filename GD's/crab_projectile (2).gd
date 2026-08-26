@@ -1,6 +1,8 @@
 extends Area2D
 
 const SPEED   = 300.0
+const PROJECTILE_DAMAGE = 10 # Added a damage variable!
+
 var direction = 1.0
 var has_hit   = false
 
@@ -42,5 +44,6 @@ func _on_body_entered(body):
 		if is_on_ground and on_same_plane:
 			has_hit = true
 			if body.has_method("take_damage"):
-				body.take_damage() 
+				# FIXED: Passing Damage amount first, then the direction!
+				body.take_damage(PROJECTILE_DAMAGE, direction) 
 			queue_free()

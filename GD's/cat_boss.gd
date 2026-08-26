@@ -8,7 +8,7 @@ signal boss_died
 const MAX_HEALTH = 300 
 const FLOOR_TOP = 300.0    
 const FLOOR_BOTTOM = 415.0 
-const DEPTH_SPEED = 150.0       
+const DEPTH_SPEED = 150.0        
 const SLOW_DEPTH_SPEED = 45.0   
 
 # --- FIRE RATES ---
@@ -31,7 +31,7 @@ var has_exploded = false
 @export var attention_icon: Texture2D
 @export var warning_x_offset: float = 40.0 
 @export var warning_scale: float = 0.1 
-@export var melee_wave_count: int = 3       
+@export var melee_wave_count: int = 3        
 @export var melee_wave_delay: float = 0.25  
 
 var warning_sprites = []
@@ -342,6 +342,13 @@ func _die():
 	is_dead = true
 	_clear_warnings()
 	boss_died.emit()
+	
+	# NEW: Find the final win screen and show it!
+	var win_screen = get_tree().get_first_node_in_group("final_win_screen")
+	if win_screen:
+		win_screen.show_win_screen()
+	else:
+		print("ERROR: final_win_screen not found in the scene!")
 	
 	await get_tree().create_timer(0.5).timeout
 	queue_free()
